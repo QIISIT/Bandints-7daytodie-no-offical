@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <insertBefore xpath="/lootcontainers/lootcontainer[1]">
+    <lootgroup name="rmDropsRunner" count="all">
+      <item name="rmTag" count="1" />
+      <item name="resourceCloth" count="1,3" />
+    </lootgroup>
+    <lootgroup name="rmDropsBruiser" count="all">
+      <item name="rmTag" count="1" />
+      <item name="resourceScrapIron" count="4,8" />
+    </lootgroup>
+    <lootgroup name="rmDropsLookout" count="all">
+      <item name="rmTag" count="1" />
+      <item name="ammo9mmBulletBall" count="3,8" />
+    </lootgroup>
+    <lootgroup name="rmDropsBreacher" count="all">
+      <item name="rmTag" count="1" />
+      <item name="ammoShotgunShell" count="2,4" />
+    </lootgroup>
+    <lootgroup name="rmDropsMarksman" count="all">
+      <item name="rmTag" count="1" />
+      <item name="ammo762mmBulletBall" count="2,5" />
+    </lootgroup>
+    <lootgroup name="rmDropsCashier" count="all">
+      <item name="rmCache" count="1" />
+    </lootgroup>
+    <lootgroup name="rmStockPostAmmo" count="all">
+      <item name="ammo9mmBulletBall" count="27,52" />
+      <item name="ammo762mmBulletBall" count="14,28" />
+      <item name="ammoShotgunShell" count="8,20" />
+      <item name="resourceGunPowder" count="18,35" />
+    </lootgroup>
+    <lootgroup name="rmStockPostAid" count="all">
+      <item name="medicalFirstAidBandage" count="2,4" />
+      <item name="medicalFirstAidKit" count="1,2" />
+      <item name="drinkJarPureMineralWater" count="1,2" />
+      <item name="foodCanChili" count="1,3" />
+    </lootgroup>
+    <lootgroup name="rmStockPostTake" count="all">
+      <item name="casinoCoin" count="210,435" />
+      <item name="rmTag" count="1,2" />
+      <item name="resourceRepairKit" count="1,3" />
+      <item name="resourceForgedIron" count="7,15" />
+    </lootgroup>
+    <lootgroup name="rmStockPostTools" count="all">
+      <item name="resourceMechanicalParts" count="4,9" />
+      <item name="resourceElectricParts" count="4,8" />
+      <item name="resourceDuctTape" count="2,5" />
+      <item name="resourceSpring" count="3,7" />
+      <item name="resourceForgedSteel" count="3,7" />
+    </lootgroup>
+    <lootgroup name="rmStockPostVault" count="all">
+      <item name="casinoCoin" count="490,805" />
+      <item name="ammo762mmBulletAP" count="16,31" />
+      <item name="ammoShotgunSlug" count="8,16" />
+      <item name="resourceForgedSteel" count="5,13" />
+      <item name="resourceLegendaryParts" count="1" />
+    </lootgroup>
+  </insertBefore>
+  <append xpath="/lootcontainers">
+    <lootcontainer name="rmPouchRunner" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="0.7" loot_quality_template="qualBaseTemplate" ignore_loot_abundance="true">
+      <item group="rmDropsRunner" />
+    </lootcontainer>
+    <lootcontainer name="rmPouchBruiser" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="0.7" loot_quality_template="qualBaseTemplate" ignore_loot_abundance="true">
+      <item group="rmDropsBruiser" />
+    </lootcontainer>
+    <lootcontainer name="rmPouchLookout" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="0.7" loot_quality_template="qualBaseTemplate" ignore_loot_abundance="true">
+      <item group="rmDropsLookout" />
+    </lootcontainer>
+    <lootcontainer name="rmPouchBreacher" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="0.7" loot_quality_template="qualBaseTemplate" ignore_loot_abundance="true">
+      <item group="rmDropsBreacher" />
+    </lootcontainer>
+    <lootcontainer name="rmPouchMarksman" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="0.7" loot_quality_template="qualBaseTemplate" ignore_loot_abundance="true">
+      <item group="rmDropsMarksman" />
+    </lootcontainer>
+    <lootcontainer name="rmPouchCashier" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="0.7" loot_quality_template="qualBaseTemplate" ignore_loot_abundance="true">
+      <item group="rmDropsCashier" />
+    </lootcontainer>
+    <lootcontainer name="rmLootPostAmmo" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="1.15" loot_quality_template="qualBaseTemplate">
+      <item group="rmStockPostAmmo" />
+    </lootcontainer>
+    <lootcontainer name="rmLootPostAid" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="1.15" loot_quality_template="qualBaseTemplate">
+      <item group="rmStockPostAid" />
+    </lootcontainer>
+    <lootcontainer name="rmLootPostTake" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="1.15" loot_quality_template="qualBaseTemplate">
+      <item group="rmStockPostTake" />
+    </lootcontainer>
+    <lootcontainer name="rmLootPostTools" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="1.15" loot_quality_template="qualBaseTemplate">
+      <item group="rmStockPostTools" />
+    </lootcontainer>
+    <lootcontainer name="rmLootPostVault" count="1" size="6,3" sound_open="UseActions/open_backpack" sound_close="UseActions/close_backpack" open_time="2.2" loot_quality_template="qualBaseTemplate">
+      <item group="rmStockPostVault" />
+    </lootcontainer>
+  </append>
+</configs>

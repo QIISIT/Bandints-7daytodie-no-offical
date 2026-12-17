@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/quests">
+    <quest id="rmCampJob">
+      <property name="name_key" value="rmCampJob" />
+      <property name="subtitle_key" value="rmCampSub" />
+      <property name="description_key" value="rmCampDesc" />
+      <property name="offer_key" value="rmCampOffer" />
+      <property name="icon" value="ui_game_symbol_map" />
+      <property name="category_key" value="quest" />
+      <property name="repeatable" value="true" />
+      <property name="shareable" value="false" />
+      <property name="add_to_tier_complete" value="false" />
+      <property name="allow_remove" value="true" />
+      <objective type="GotoPOISDX, SCore" phase="1" value="100-4000">
+        <property name="PrefabName" value="site_camp_" />
+        <property name="completion_distance" value="18" />
+        <property name="biome_filter_type" value="AnyBiome" />
+        <property name="nav_object" value="quest" />
+      </objective>
+      <action type="GiveBuffSDX, SCore">
+        <property name="value" value="rmCampWarn" />
+        <property name="on_complete" value="false" />
+        <property name="phase" value="2" />
+      </action>
+      <objective type="BuffSDX, SCore">
+        <property name="buff" value="rmcampwon" />
+        <property name="phase" value="2" />
+      </objective>
+      <reward type="Exp" value="1200" />
+    </quest>
+  </append>
+</configs>

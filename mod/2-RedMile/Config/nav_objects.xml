@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/nav_object_classes">
+    <nav_object_class name="rmMarkGuard">
+      <onscreen_settings>
+        <property name="sprite_name" value="ui_game_symbol_skull" />
+        <property name="min_distance" value="0" />
+        <property name="max_distance" value="45" />
+        <property name="color" value="254,162,65,230" />
+        <property name="use_head_offset" value="true" />
+        <property name="offset" value="0,0.65,0" />
+        <property name="sprite_size" value="23" />
+        <property name="sprite_fill_type" value="Health" />
+        <property name="sprite_fill_name" value="ui_game_symbol_twitch_overhead_hp_ring" />
+        <property name="sprite_fill_color" value="254,162,65,230" />
+      </onscreen_settings>
+    </nav_object_class>
+    <nav_object_class name="rmMarkBoss">
+      <onscreen_settings>
+        <property name="sprite_name" value="ui_game_symbol_skull" />
+        <property name="min_distance" value="0" />
+        <property name="max_distance" value="45" />
+        <property name="color" value="247,70,45,255" />
+        <property name="use_head_offset" value="true" />
+        <property name="offset" value="0,0.65,0" />
+        <property name="sprite_size" value="34" />
+        <property name="sprite_fill_type" value="Health" />
+        <property name="sprite_fill_name" value="ui_game_symbol_twitch_overhead_hp_ring" />
+        <property name="sprite_fill_color" value="247,70,45,255" />
+      </onscreen_settings>
+    </nav_object_class>
+  </append>
+</configs>

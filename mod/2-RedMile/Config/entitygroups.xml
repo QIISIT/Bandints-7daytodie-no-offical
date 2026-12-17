@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/entitygroups">
+    <entitygroup name="rmMilePine">
+      <e n="rmRunner" p="3" />
+      <e n="rmBruiser" p="2" />
+      <e n="none" p="95" />
+    </entitygroup>
+    <entitygroup name="rmMileAsh">
+      <e n="rmRunner" p="3" />
+      <e n="rmBruiser" p="4" />
+      <e n="rmLookout" p="2" />
+      <e n="none" p="91" />
+    </entitygroup>
+    <entitygroup name="rmMileSand">
+      <e n="rmRunner" p="2" />
+      <e n="rmBruiser" p="3" />
+      <e n="rmLookout" p="5" />
+      <e n="rmRoadCaptain" p="2" />
+      <e n="none" p="88" />
+    </entitygroup>
+    <entitygroup name="rmMileSnow">
+      <e n="rmBruiser" p="4" />
+      <e n="rmLookout" p="4" />
+      <e n="rmRoadCaptain" p="3" />
+      <e n="rmMarksman" p="2" />
+      <e n="none" p="87" />
+    </entitygroup>
+    <entitygroup name="rmMileWaste">
+      <e n="rmBruiser" p="4" />
+      <e n="rmLookout" p="4" />
+      <e n="rmRoadCaptain" p="5" />
+      <e n="rmMarksman" p="4" />
+      <e n="none" p="83" />
+    </entitygroup>
+    <entitygroup name="rmMileNight">
+      <e n="rmRunner" p="3" />
+      <e n="rmBruiser" p="3" />
+      <e n="rmLookout" p="2" />
+      <e n="none" p="92" />
+    </entitygroup>
+    <entitygroup name="rmMileEscort">
+      <e n="rmRunner" p="2" />
+      <e n="rmLookout" p="1" />
+    </entitygroup>
+  </append>
+</configs>

@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/blocks">
+    <block name="rmBeacon">
+      <property name="Extends" value="wallTorchLightPlayer" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmBeacon" />
+      <property name="DescriptionKey" value="rmBeaconDesc" />
+      <property name="MaxDamage" value="40" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Building" />
+      <property name="Class" value="RedMileBeacon, RedMile" />
+      <property name="CanPickup" value="true" param1="rmBeacon" />
+    </block>
+    <block name="rmDeck">
+      <property name="Extends" value="woodNoUpgradeMaster" />
+      <property name="Material" value="MrmPly" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="22" />
+      <property name="MaxDamage" value="310" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmBeam">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="46" />
+      <property name="MaxDamage" value="590" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmWalk">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="355" />
+      <property name="MaxDamage" value="540" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmRust">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="443" />
+      <property name="MaxDamage" value="590" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmRed">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="311" />
+      <property name="MaxDamage" value="420" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmPale">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="605" />
+      <property name="MaxDamage" value="420" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmRough">
+      <property name="Extends" value="woodNoUpgradeMaster" />
+      <property name="Material" value="MrmPly" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="525" />
+      <property name="MaxDamage" value="220" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmPlate">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="194" />
+      <property name="MaxDamage" value="300" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmOlive">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="385" />
+      <property name="MaxDamage" value="415" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmBraced">
+      <property name="Extends" value="woodNoUpgradeMaster" />
+      <property name="Material" value="MrmPly" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="380" />
+      <property name="MaxDamage" value="395" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmStake">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/pole_square_centered.fbx" />
+      <property name="Texture" value="443" />
+      <property name="MaxDamage" value="420" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="LightOpacity" value="0" />
+      <property name="Path" value="scan" />
+      <property name="Collide" value="movement,melee,bullet,arrow,rocket" />
+    </block>
+    <block name="rmMark">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/pole_square_centered.fbx" />
+      <property name="Texture" value="311" />
+      <property name="MaxDamage" value="370" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="LightOpacity" value="0" />
+      <property name="Path" value="scan" />
+      <property name="Collide" value="movement,melee,bullet,arrow,rocket" />
+    </block>
+    <block name="rmEdge">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/cube_half.fbx" />
+      <property name="Texture" value="194" />
+      <property name="MaxDamage" value="275" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="LightOpacity" value="0" />
+      <property name="Path" value="scan" />
+      <property name="Collide" value="movement,melee,bullet,arrow,rocket" />
+    </block>
+    <block name="rmShelter">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/cube_half.fbx" />
+      <property name="Texture" value="429" />
+      <property name="MaxDamage" value="300" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="LightOpacity" value="0" />
+      <property name="Path" value="scan" />
+      <property name="Collide" value="movement,melee,bullet,arrow,rocket" />
+    </block>
+    <block name="rmFlight">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/StairsFilledVerticalUV.fbx" />
+      <property name="Texture" value="355" />
+      <property name="MaxDamage" value="495" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="UseGlobalUV" value="Local" />
+      <property name="Place" value="TowardsPlacerInverted" />
+      <property name="LightOpacity" value="0" />
+      <property name="Path" value="scan" />
+      <property name="Collide" value="movement,melee,bullet,arrow,rocket" />
+    </block>
+    <block name="rmTruss">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/trussing.fbx" />
+      <property name="Texture" value="46" />
+      <property name="MaxDamage" value="490" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="LightOpacity" value="0" />
+      <property name="Path" value="scan" />
+      <property name="Collide" value="movement,melee,bullet,arrow,rocket" />
+    </block>
+    <block name="rmAerial">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/pole_square_centered.fbx" />
+      <property name="Texture" value="46" />
+      <property name="MaxDamage" value="290" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="LightOpacity" value="0" />
+      <property name="Path" value="scan" />
+      <property name="Collide" value="movement,melee,bullet,arrow,rocket" />
+    </block>
+    <block name="rmAnchor">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="311" />
+      <property name="MaxDamage" value="470" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Class" value="RedMileSign, RedMile" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmGate0">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="311" />
+      <property name="MaxDamage" value="470" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Class" value="RedMileSign, RedMile" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmGate1">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="311" />
+      <property name="MaxDamage" value="470" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Class" value="RedMileSign, RedMile" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmGate2">
+      <property name="Extends" value="scrapIronNoUpgradeMaster" />
+      <property name="Material" value="MrmRivet" />
+      <property name="StabilitySupport" value="true" />
+      <property name="Shape" value="New" />
+      <property name="Model" value="@:Shapes/Cube.fbx" />
+      <property name="Texture" value="311" />
+      <property name="MaxDamage" value="470" />
+      <property name="CreativeMode" value="None" />
+      <property name="AllowAllRotations" value="true" />
+      <property name="Class" value="RedMileSign, RedMile" />
+      <property name="Path" value="solid" />
+    </block>
+    <block name="rmWire">
+      <property name="Extends" value="barbedWireSheet" />
+      <property name="Model" value="@:Entities/BanditProps/Barbedwire/barbedwire_spindle_1mPrefab.prefab" />
+      <property name="ModelOffset" value="0,0,0" />
+      <property name="CreativeMode" value="None" />
+    </block>
+    <block name="rmPostAmmo">
+      <property name="Extends" value="cntMunitionsBoxRed" />
+      <property name="CreativeMode" value="None" />
+      <property name="CanPickup" value="false" />
+      <property class="CompositeFeatures">
+        <property class="TEFeatureStorage">
+          <property name="LootList" value="rmLootPostAmmo" />
+        </property>
+      </property>
+    </block>
+    <block name="rmPostAid">
+      <property name="Extends" value="cntWoodenChestMilitaryClosed" />
+      <property name="CreativeMode" value="None" />
+      <property name="CanPickup" value="false" />
+      <property class="CompositeFeatures">
+        <property class="TEFeatureStorage">
+          <property name="LootList" value="rmLootPostAid" />
+        </property>
+      </property>
+    </block>
+    <block name="rmPostTake">
+      <property name="Extends" value="cntLootChestHeroInsecureT2" />
+      <property name="CreativeMode" value="None" />
+      <property name="CanPickup" value="false" />
+      <property class="CompositeFeatures">
+        <property class="TEFeatureStorage">
+          <property name="LootList" value="rmLootPostTake" />
+        </property>
+      </property>
+    </block>
+    <block name="rmPostTools">
+      <property name="Extends" value="cntWoodenChestClosed" />
+      <property name="CreativeMode" value="None" />
+      <property name="CanPickup" value="false" />
+      <property class="CompositeFeatures">
+        <property class="TEFeatureStorage">
+          <property name="LootList" value="rmLootPostTools" />
+        </property>
+      </property>
+    </block>
+    <block name="rmPostVault">
+      <property name="Extends" value="cntLootChestHeroInsecureT2" />
+      <property name="CreativeMode" value="None" />
+      <property name="CanPickup" value="false" />
+      <property class="CompositeFeatures">
+        <property class="TEFeatureStorage">
+          <property name="LootList" value="rmLootPostVault" />
+        </property>
+      </property>
+    </block>
+  </append>
+</configs>

@@ -1,0 +1,215 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/buffs">
+    <buff name="rmBusy" remove_on_death="false" icon="ui_game_symbol_talk" icon_color="246,170,69" name_key="rmBusy" description_key="rmBusyDesc">
+      <stack_type value="ignore" />
+      <duration value="75" />
+    </buff>
+    <buff name="rmQuiet" remove_on_death="false" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="900" />
+    </buff>
+    <buff name="rmCallWarn" remove_on_death="true" icon="ui_game_symbol_skull" icon_color="244,82,49" name_key="rmCallWarn" description_key="rmCallWarnDesc">
+      <stack_type value="ignore" />
+      <duration value="8" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="charge_beep" play_in_head="true" />
+        <triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="rmCallMsg" />
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmBusy" duration="75" />
+        <triggered_effect trigger="onSelfBuffFinish" action="RedMileEvent, RedMile" event="rmCallSpawn">
+          <requirement name="!InSafeZone" />
+          <requirement name="!IsAttachedToEntity" />
+          <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffFinish" action="ShowToolbeltMessage" message_key="rmLost">
+          <requirement_group op="or">
+            <requirement name="InSafeZone" />
+            <requirement name="IsAttachedToEntity" />
+          </requirement_group>
+        </triggered_effect>
+      </effect_group>
+    </buff>
+    <buff name="rmAmbushWarn" remove_on_death="true" icon="ui_game_symbol_skull" icon_color="244,82,49" name_key="rmAmbushWarn" description_key="rmAmbushWarnDesc">
+      <stack_type value="ignore" />
+      <duration value="12" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="charge_beep" play_in_head="true" />
+        <triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="rmAmbushMsg" />
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmBusy" duration="90" />
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmQuiet" />
+        <triggered_effect trigger="onSelfBuffFinish" action="RedMileEvent, RedMile" event="rmAmbushSpawn">
+          <requirement name="!InSafeZone" />
+          <requirement name="!IsAttachedToEntity" />
+          <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+          <requirement name="!HasBuff" buff="rmUnderCover" />
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmUnderCover">
+          <requirement name="IsLocalPlayer" />
+          <requirement name="IsSheltered" />
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffUpdate" action="AddBuff" buff="rmUnderCover">
+          <requirement name="IsLocalPlayer" />
+          <requirement name="IsSheltered" />
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffFinish" action="ShowToolbeltMessage" message_key="rmLostTrail">
+          <requirement name="HasBuff" buff="rmUnderCover" />
+        </triggered_effect>
+      </effect_group>
+      <update_rate value="0.35" />
+    </buff>
+    <buff name="rmBlackWarn" remove_on_death="true" icon="ui_game_symbol_skull" icon_color="244,82,49" name_key="rmBlackWarn" description_key="rmBlackWarnDesc">
+      <stack_type value="ignore" />
+      <duration value="15" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="charge_beep" play_in_head="true" />
+        <triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="rmBlackMsg" />
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmBusy" duration="180" />
+        <triggered_effect trigger="onSelfBuffFinish" action="RedMileEvent, RedMile" event="rmBlackSpawn">
+          <requirement name="!InSafeZone" />
+          <requirement name="!IsAttachedToEntity" />
+          <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffFinish" action="ShowToolbeltMessage" message_key="rmLost">
+          <requirement_group op="or">
+            <requirement name="InSafeZone" />
+            <requirement name="IsAttachedToEntity" />
+          </requirement_group>
+        </triggered_effect>
+      </effect_group>
+    </buff>
+    <buff name="rmTrackGuard" remove_on_death="true" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="600" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="SetNavObject" nav_object="rmMarkGuard" add="true" />
+        <triggered_effect trigger="onSelfBuffRemove" action="SetNavObject" nav_object="rmMarkGuard" add="false" />
+      </effect_group>
+    </buff>
+    <buff name="rmTrackBoss" remove_on_death="true" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="600" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="SetNavObject" nav_object="rmMarkBoss" add="true" />
+        <triggered_effect trigger="onSelfBuffRemove" action="SetNavObject" nav_object="rmMarkBoss" add="false" />
+      </effect_group>
+    </buff>
+    <buff name="rmCampLive" remove_on_death="true" name_key="rmCampLive" description_key="rmCampLiveDesc" icon="ui_game_symbol_skull" icon_color="239,127,58">
+      <stack_type value="replace" />
+      <duration value="600" />
+    </buff>
+    <buff name="rmRaidLive" remove_on_death="true" name_key="rmRaidLive" description_key="rmRaidLiveDesc" icon="ui_game_symbol_skull" icon_color="239,127,58">
+      <stack_type value="replace" />
+      <duration value="600" />
+    </buff>
+    <buff name="rmWanted" remove_on_death="false" name_key="rmWanted" description_key="rmWantedDesc" icon="ui_game_symbol_gunslinger" icon_color="239,127,58">
+      <stack_type value="replace" />
+      <duration value="3600" />
+    </buff>
+    <buff name="rmByFire" remove_on_death="true" name_key="rmByFire" description_key="rmByFireDesc" icon="ui_game_symbol_campfire" icon_color="239,127,58">
+      <stack_type value="replace" />
+      <duration value="4" />
+    </buff>
+    <buff name="rmRaidLock" remove_on_death="false" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="1800" />
+    </buff>
+    <buff name="rmRaidLast" remove_on_death="true" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="600" />
+    </buff>
+    <buff name="rmSignalPulse" remove_on_death="true" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="1" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmByFire">
+          <requirement name="EntityTagCompare" tags="player" />
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmRaidWarn">
+          <requirement name="EntityTagCompare" tags="player" />
+          <requirement name="HasBuff" buff="rmWanted" />
+          <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+          <requirement name="!IsAttachedToEntity" />
+          <requirement name="!HasBuff" buff="rmRaidLock,rmRaidWarn,rmBusy,rmCallWarn,rmBlackWarn,rmAmbushWarn,rmCampWarn,rmCampLive,rmRaidLive" />
+        </triggered_effect>
+      </effect_group>
+    </buff>
+    <buff name="rmRaidWarn" remove_on_death="true" name_key="rmRaidWarn" description_key="rmRaidWarnDesc" icon="ui_game_symbol_skull" icon_color="239,127,58">
+      <stack_type value="ignore" />
+      <duration value="30" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="rmRaidMsg" />
+        <triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="charge_beep" play_in_head="true" />
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmRaidLock" />
+        <triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="rmWanted,rmRaidLast" />
+        <triggered_effect trigger="onSelfBuffFinish" action="RedMileEvent, RedMile" event="rmRaidSpawn">
+          <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+          <requirement name="!IsAttachedToEntity" />
+          <requirement name="HasBuff" buff="rmByFire" />
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffFinish" action="ShowToolbeltMessage" message_key="rmRaidLost">
+          <requirement name="!HasBuff" buff="rmByFire" />
+        </triggered_effect>
+      </effect_group>
+    </buff>
+    <buff name="rmCampWarn" remove_on_death="true" name_key="rmCampWarn" description_key="rmCampWarnDesc" icon="ui_game_symbol_skull" icon_color="239,127,58">
+      <stack_type value="ignore" />
+      <duration value="8" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="rmCampMsg" />
+        <triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="charge_beep" play_in_head="true" />
+        <triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="rmCampLive,rmcampwon" />
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmBusy" duration="90" />
+        <triggered_effect trigger="onSelfBuffFinish" action="RedMileEvent, RedMile" event="rmCampSpawn">
+          <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+          <requirement name="!IsAttachedToEntity" />
+          <requirement name="!InSafeZone" />
+        </triggered_effect>
+        <triggered_effect trigger="onSelfBuffFinish" action="ShowToolbeltMessage" message_key="rmCampLost">
+          <requirement_group op="or">
+            <requirement name="InSafeZone" />
+            <requirement name="IsAttachedToEntity" />
+          </requirement_group>
+        </triggered_effect>
+      </effect_group>
+    </buff>
+    <buff name="rmcampwon" remove_on_death="true" name_key="rmcampwon" description_key="rmcampwonDesc" icon="ui_game_symbol_map_cursor" icon_color="239,127,58">
+      <stack_type value="ignore" />
+      <duration value="8" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="RedMileEvent, RedMile" event="rmPayCamp" />
+        <triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="quest_master_complete" play_in_head="true" />
+        <triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="rmCampVictory" />
+        <triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="rmCampLive" />
+      </effect_group>
+    </buff>
+    <buff name="rmRaidWon" remove_on_death="true" name_key="rmRaidWon" description_key="rmRaidWonDesc" icon="ui_game_symbol_map_cursor" icon_color="239,127,58">
+      <stack_type value="ignore" />
+      <duration value="8" />
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfBuffStart" action="RedMileEvent, RedMile" event="rmPayRaid" />
+        <triggered_effect trigger="onSelfBuffStart" action="PlaySound" sound="quest_master_complete" play_in_head="true" />
+        <triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="rmRaidVictory" />
+        <triggered_effect trigger="onSelfBuffStart" action="RemoveBuff" buff="rmRaidLive" />
+      </effect_group>
+    </buff>
+    <buff name="rmPursuit" hidden="true">
+      <duration value="100" />
+    </buff>
+    <buff name="rmUnderCover" remove_on_death="true" hidden="true">
+      <stack_type value="replace" />
+      <duration value="1.5" />
+    </buff>
+    <buff name="rmScan" remove_on_death="true" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="18" />
+      <effect_group>
+        <triggered_effect trigger="onSelfBuffStart" action="AddBuff" buff="rmScanLock" />
+        <triggered_effect trigger="onSelfBuffStart" action="ShowToolbeltMessage" message_key="rmScanStart" />
+      </effect_group>
+    </buff>
+    <buff name="rmScanLock" remove_on_death="true" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="40" />
+    </buff>
+  </append>
+</configs>

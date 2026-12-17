@@ -1,0 +1,376 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/entity_classes">
+    <entity_class name="rmRunner" extends="npcSdcsBaseFemale">
+      <property name="Tags" value="entity,female,npc,human,sdcsnpc,bandit,rmGang,rmCrew,melee,sdcsSwap_meleeWpnBladeT3Machete,no_voice" />
+      <property name="UserSpawnType" value="Menu" />
+      <property name="Names" value="rmNickAwl,rmNickNeedle" />
+      <property name="Archetype" value="Kiri" />
+      <property name="Hirable" value="false" />
+      <property name="IsQuestGiver" value="false" />
+      <property name="Faction" value="bandits" />
+      <property name="IsEnemyEntity" value="true" />
+      <property name="AIPackages" value="SdcsNpcCore, SdcsBanditCombat, SdcsCover, rmSquad" />
+      <property name="MoveSpeed" value="1.85" />
+      <property name="MoveSpeedAggro" value="5.85, 5.85" />
+      <property name="MaxViewAngle" value="155" />
+      <property name="SightRange" value="32" />
+      <property name="AINoiseSeekDist" value="32" />
+      <property name="MaxHealth" value="108" />
+      <property name="ExperienceGain" value="375" />
+      <property name="LootDropProb" value="1" />
+      <property name="BagItems" value="meleeWpnBladeT3Machete" />
+      <property name="HarvestItems" value="medicalFirstAidBandage=1" />
+      <property class="ItemsOnEnterGame">
+        <property name="GameModeSurvival" value="meleeWpnBladeT3Machete" />
+        <property name="GameModeSurvivalSP" value="meleeWpnBladeT3Machete" />
+        <property name="GameModeSurvivalMP" value="meleeWpnBladeT3Machete" />
+      </property>
+      <effect_group name="rmMileStats">
+        <passive_effect name="HealthMax" operation="base_set" value="108" />
+        <passive_effect name="EntityDamage" operation="perc_set" value="1.05" />
+        <passive_effect name="BlockDamage" operation="perc_set" value="0.08" />
+        <passive_effect name="LandMineImmunity" operation="base_set" value="0" />
+        <passive_effect name="PhysicalDamageResist" operation="perc_set" value="0.40" />
+      </effect_group>
+      <effect_group name="rmMileGear">
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRogueHelmet" equip_slot="Head" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorScavengerOutfit" equip_slot="Chest" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorPrimitiveGloves" equip_slot="Hands" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRogueBoots" equip_slot="Feet" />
+      </effect_group>
+      <property name="Titles" value="" />
+      <property name="personality" value="bandit_cold_female" />
+      <property name="SdcsArmorTier" value="2" />
+      <property name="SdcsCustomCharacters" value="false" />
+      <property name="SdcsSpawnAmmo" value="false" />
+      <property name="SdcsSpawnStock" value="" />
+      <property name="SdcsSpawnWater" value="" />
+      <property name="SdcsKeepTarget" value="0.65" />
+      <property name="LootDropEntityClass" value="rmBagRunner" />
+      <property name="SdcsDropWeaponChance" value="0.15" />
+      <property name="SdcsDropWholeChance" value="0.05" />
+      <property name="SdcsDropQuality" value="1-2" />
+      <property name="SdcsDropPartsCount" value="1-2" />
+      <property name="RMAmbushChance" value="2" />
+      <property name="RMAmbushLevel" value="6" />
+      <property name="RMSkill" value="3" />
+      <property name="SdcsWildEngageMetres" value="32" />
+      <property name="RMForts" value="1" />
+      <property name="RMFortSpacing" value="520" />
+      <property name="RMFortDays" value="5" />
+      <property name="RMFortLevel" value="4" />
+    </entity_class>
+    <entity_class name="rmBruiser" extends="npcSdcsBase">
+      <property name="Tags" value="entity,male,npc,human,sdcsnpc,bandit,rmGang,rmCrew,melee,sdcsSwap_meleeWpnClubT3SteelClub,no_voice" />
+      <property name="UserSpawnType" value="Menu" />
+      <property name="Names" value="rmNickBar,rmNickHook" />
+      <property name="Archetype" value="Lenny" />
+      <property name="Hirable" value="false" />
+      <property name="IsQuestGiver" value="false" />
+      <property name="Faction" value="bandits" />
+      <property name="IsEnemyEntity" value="true" />
+      <property name="AIPackages" value="SdcsNpcCore, SdcsBanditCombat, SdcsCover, rmSquad" />
+      <property name="MoveSpeed" value="1.48" />
+      <property name="MoveSpeedAggro" value="4.85, 4.85" />
+      <property name="MaxViewAngle" value="155" />
+      <property name="SightRange" value="32" />
+      <property name="AINoiseSeekDist" value="32" />
+      <property name="MaxHealth" value="142" />
+      <property name="ExperienceGain" value="475" />
+      <property name="LootDropProb" value="1" />
+      <property name="BagItems" value="meleeWpnClubT3SteelClub" />
+      <property name="HarvestItems" value="medicalFirstAidBandage=1" />
+      <property class="ItemsOnEnterGame">
+        <property name="GameModeSurvival" value="meleeWpnClubT3SteelClub" />
+        <property name="GameModeSurvivalSP" value="meleeWpnClubT3SteelClub" />
+        <property name="GameModeSurvivalMP" value="meleeWpnClubT3SteelClub" />
+      </property>
+      <effect_group name="rmMileStats">
+        <passive_effect name="HealthMax" operation="base_set" value="142" />
+        <passive_effect name="EntityDamage" operation="perc_set" value="1.05" />
+        <passive_effect name="BlockDamage" operation="perc_set" value="0.08" />
+        <passive_effect name="LandMineImmunity" operation="base_set" value="0" />
+        <passive_effect name="PhysicalDamageResist" operation="perc_set" value="0.40" />
+      </effect_group>
+      <effect_group name="rmMileGear">
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorBikerHelmet" equip_slot="Head" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorBikerOutfit" equip_slot="Chest" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorLumberjackGloves" equip_slot="Hands" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorBikerBoots" equip_slot="Feet" />
+      </effect_group>
+      <property name="Titles" value="" />
+      <property name="personality" value="bandit_cold_male" />
+      <property name="SdcsArmorTier" value="2" />
+      <property name="SdcsCustomCharacters" value="false" />
+      <property name="SdcsSpawnAmmo" value="false" />
+      <property name="SdcsSpawnStock" value="" />
+      <property name="SdcsSpawnWater" value="" />
+      <property name="SdcsKeepTarget" value="0.65" />
+      <property name="LootDropEntityClass" value="rmBagBruiser" />
+      <property name="SdcsDropWeaponChance" value="0.15" />
+      <property name="SdcsDropWholeChance" value="0.05" />
+      <property name="SdcsDropQuality" value="1-2" />
+      <property name="SdcsDropPartsCount" value="1-2" />
+      <property name="RMSkill" value="3" />
+      <property name="SdcsWildEngageMetres" value="32" />
+    </entity_class>
+    <entity_class name="rmLookout" extends="npcSdcsBaseFemale">
+      <property name="Tags" value="entity,female,npc,human,sdcsnpc,bandit,rmGang,rmCrew,ranged,sdcsSwap_gunHandgunT3SMG5,sdcsSwap_meleeWpnBladeT1HuntingKnife,no_voice" />
+      <property name="UserSpawnType" value="Menu" />
+      <property name="Names" value="rmNickEcho,rmNickSpark" />
+      <property name="Archetype" value="Tracy" />
+      <property name="Hirable" value="false" />
+      <property name="IsQuestGiver" value="false" />
+      <property name="Faction" value="bandits" />
+      <property name="IsEnemyEntity" value="true" />
+      <property name="AIPackages" value="SdcsNpcCore, SdcsBanditCombat, SdcsCover, rmSquad" />
+      <property name="MoveSpeed" value="1.6" />
+      <property name="MoveSpeedAggro" value="4.9, 4.9" />
+      <property name="MaxViewAngle" value="155" />
+      <property name="SightRange" value="42" />
+      <property name="AINoiseSeekDist" value="32" />
+      <property name="MaxHealth" value="115" />
+      <property name="ExperienceGain" value="575" />
+      <property name="LootDropProb" value="1" />
+      <property name="BagItems" value="gunHandgunT3SMG5,meleeWpnBladeT1HuntingKnife" />
+      <property name="HarvestItems" value="ammo9mmBulletBall=120,medicalFirstAidBandage=1" />
+      <property class="ItemsOnEnterGame">
+        <property name="GameModeSurvival" value="gunHandgunT3SMG5,ammo9mmBulletBall,meleeWpnBladeT1HuntingKnife" />
+        <property name="GameModeSurvivalSP" value="gunHandgunT3SMG5,ammo9mmBulletBall,meleeWpnBladeT1HuntingKnife" />
+        <property name="GameModeSurvivalMP" value="gunHandgunT3SMG5,ammo9mmBulletBall,meleeWpnBladeT1HuntingKnife" />
+      </property>
+      <effect_group name="rmMileStats">
+        <passive_effect name="HealthMax" operation="base_set" value="115" />
+        <passive_effect name="EntityDamage" operation="perc_set" value="1" />
+        <passive_effect name="BlockDamage" operation="perc_set" value="0.08" />
+        <passive_effect name="LandMineImmunity" operation="base_set" value="0" />
+        <passive_effect name="PhysicalDamageResist" operation="perc_set" value="0.40" />
+      </effect_group>
+      <effect_group name="rmMileGear">
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRogueHelmet" equip_slot="Head" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRangerOutfit" equip_slot="Chest" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorBikerGloves" equip_slot="Hands" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRogueBoots" equip_slot="Feet" />
+      </effect_group>
+      <property name="Titles" value="" />
+      <property name="personality" value="bandit_cold_female" />
+      <property name="SdcsArmorTier" value="2" />
+      <property name="SdcsCustomCharacters" value="false" />
+      <property name="SdcsSpawnAmmo" value="false" />
+      <property name="SdcsSpawnStock" value="" />
+      <property name="SdcsSpawnWater" value="" />
+      <property name="SdcsKeepTarget" value="0.65" />
+      <property name="LootDropEntityClass" value="rmBagLookout" />
+      <property name="SdcsDropWeaponChance" value="0.15" />
+      <property name="SdcsDropWholeChance" value="0.05" />
+      <property name="SdcsDropQuality" value="1-2" />
+      <property name="SdcsDropPartsCount" value="1-2" />
+      <property name="RMSkill" value="3" />
+      <property name="SdcsWildEngageMetres" value="42" />
+    </entity_class>
+    <entity_class name="rmBreacher" extends="npcSdcsBase">
+      <property name="Tags" value="entity,male,npc,human,sdcsnpc,bandit,rmGang,rmCrew,ranged,sdcsSwap_gunShotgunT2PumpShotgun,sdcsSwap_meleeWpnClubT1BaseballBat,no_voice" />
+      <property name="UserSpawnType" value="Menu" />
+      <property name="Names" value="rmNickSlug,rmNickShot" />
+      <property name="Archetype" value="Jesse" />
+      <property name="Hirable" value="false" />
+      <property name="IsQuestGiver" value="false" />
+      <property name="Faction" value="bandits" />
+      <property name="IsEnemyEntity" value="true" />
+      <property name="AIPackages" value="SdcsNpcCore, SdcsBanditCombat, SdcsCover, rmSquad" />
+      <property name="MoveSpeed" value="1.52" />
+      <property name="MoveSpeedAggro" value="4.8, 4.8" />
+      <property name="MaxViewAngle" value="150" />
+      <property name="SightRange" value="38" />
+      <property name="AINoiseSeekDist" value="32" />
+      <property name="MaxHealth" value="158" />
+      <property name="ExperienceGain" value="700" />
+      <property name="LootDropProb" value="1" />
+      <property name="BagItems" value="gunShotgunT2PumpShotgun,meleeWpnClubT1BaseballBat" />
+      <property name="HarvestItems" value="ammoShotgunShell=32,medicalFirstAidBandage=1" />
+      <property class="ItemsOnEnterGame">
+        <property name="GameModeSurvival" value="gunShotgunT2PumpShotgun,ammoShotgunShell,meleeWpnClubT1BaseballBat" />
+        <property name="GameModeSurvivalSP" value="gunShotgunT2PumpShotgun,ammoShotgunShell,meleeWpnClubT1BaseballBat" />
+        <property name="GameModeSurvivalMP" value="gunShotgunT2PumpShotgun,ammoShotgunShell,meleeWpnClubT1BaseballBat" />
+      </property>
+      <effect_group name="rmMileStats">
+        <passive_effect name="HealthMax" operation="base_set" value="158" />
+        <passive_effect name="EntityDamage" operation="perc_set" value="0.88" />
+        <passive_effect name="BlockDamage" operation="perc_set" value="0.08" />
+        <passive_effect name="LandMineImmunity" operation="base_set" value="0" />
+        <passive_effect name="PhysicalDamageResist" operation="perc_set" value="0.40" />
+      </effect_group>
+      <effect_group name="rmMileGear">
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRaiderHelmet" equip_slot="Head" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorBikerOutfit" equip_slot="Chest" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRaiderGloves" equip_slot="Hands" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorBikerBoots" equip_slot="Feet" />
+      </effect_group>
+      <property name="Titles" value="" />
+      <property name="personality" value="bandit_cold_male" />
+      <property name="SdcsArmorTier" value="2" />
+      <property name="SdcsCustomCharacters" value="false" />
+      <property name="SdcsSpawnAmmo" value="false" />
+      <property name="SdcsSpawnStock" value="" />
+      <property name="SdcsSpawnWater" value="" />
+      <property name="SdcsKeepTarget" value="0.65" />
+      <property name="LootDropEntityClass" value="rmBagBreacher" />
+      <property name="SdcsDropWeaponChance" value="0.15" />
+      <property name="SdcsDropWholeChance" value="0.05" />
+      <property name="SdcsDropQuality" value="1-2" />
+      <property name="SdcsDropPartsCount" value="1-2" />
+      <property name="RMSkill" value="3" />
+      <property name="SdcsWildEngageMetres" value="38" />
+    </entity_class>
+    <entity_class name="rmMarksman" extends="npcSdcsBaseFemale">
+      <property name="Tags" value="entity,female,npc,human,sdcsnpc,bandit,rmGang,rmCrew,ranged,sdcsSwap_gunRifleT2LeverActionRifle,sdcsSwap_meleeWpnBladeT1HuntingKnife,no_voice" />
+      <property name="UserSpawnType" value="Menu" />
+      <property name="Names" value="rmNickDrift,rmNickAsh" />
+      <property name="Archetype" value="Jade" />
+      <property name="Hirable" value="false" />
+      <property name="IsQuestGiver" value="false" />
+      <property name="Faction" value="bandits" />
+      <property name="IsEnemyEntity" value="true" />
+      <property name="AIPackages" value="SdcsNpcCore, SdcsBanditCombat, SdcsCover, rmSquad" />
+      <property name="MoveSpeed" value="1.37" />
+      <property name="MoveSpeedAggro" value="4.35, 4.35" />
+      <property name="MaxViewAngle" value="145" />
+      <property name="SightRange" value="64" />
+      <property name="AINoiseSeekDist" value="32" />
+      <property name="MaxHealth" value="125" />
+      <property name="ExperienceGain" value="760" />
+      <property name="LootDropProb" value="1" />
+      <property name="BagItems" value="gunRifleT2LeverActionRifle,meleeWpnBladeT1HuntingKnife" />
+      <property name="HarvestItems" value="ammo762mmBulletBall=36,medicalFirstAidBandage=1" />
+      <property class="ItemsOnEnterGame">
+        <property name="GameModeSurvival" value="gunRifleT2LeverActionRifle,ammo762mmBulletBall,meleeWpnBladeT1HuntingKnife" />
+        <property name="GameModeSurvivalSP" value="gunRifleT2LeverActionRifle,ammo762mmBulletBall,meleeWpnBladeT1HuntingKnife" />
+        <property name="GameModeSurvivalMP" value="gunRifleT2LeverActionRifle,ammo762mmBulletBall,meleeWpnBladeT1HuntingKnife" />
+      </property>
+      <effect_group name="rmMileStats">
+        <passive_effect name="HealthMax" operation="base_set" value="125" />
+        <passive_effect name="EntityDamage" operation="perc_set" value="0.92" />
+        <passive_effect name="BlockDamage" operation="perc_set" value="0.08" />
+        <passive_effect name="LandMineImmunity" operation="base_set" value="0" />
+        <passive_effect name="PhysicalDamageResist" operation="perc_set" value="0.40" />
+      </effect_group>
+      <effect_group name="rmMileGear">
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorNomadHelmet" equip_slot="Head" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorScavengerOutfit" equip_slot="Chest" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRangerGloves" equip_slot="Hands" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorNomadBoots" equip_slot="Feet" />
+      </effect_group>
+      <property name="Titles" value="" />
+      <property name="personality" value="bandit_cold_female" />
+      <property name="SdcsArmorTier" value="3" />
+      <property name="SdcsCustomCharacters" value="false" />
+      <property name="SdcsSpawnAmmo" value="false" />
+      <property name="SdcsSpawnStock" value="" />
+      <property name="SdcsSpawnWater" value="" />
+      <property name="SdcsKeepTarget" value="0.65" />
+      <property name="LootDropEntityClass" value="rmBagMarksman" />
+      <property name="SdcsDropWeaponChance" value="0.15" />
+      <property name="SdcsDropWholeChance" value="0.05" />
+      <property name="SdcsDropQuality" value="1-2" />
+      <property name="SdcsDropPartsCount" value="1-2" />
+      <property name="RMSkill" value="3" />
+      <property name="SdcsWildEngageMetres" value="64" />
+    </entity_class>
+    <entity_class name="rmCashier" extends="npcSdcsBase">
+      <property name="Tags" value="entity,male,npc,human,sdcsnpc,bandit,rmGang,rmBoss,ranged,sdcsSwap_gunMGT2TacticalAR,sdcsSwap_meleeWpnBladeT3Machete,no_voice" />
+      <property name="UserSpawnType" value="Menu" />
+      <property name="Names" value="rmNickCashier" />
+      <property name="Archetype" value="Hank" />
+      <property name="Hirable" value="false" />
+      <property name="IsQuestGiver" value="false" />
+      <property name="Faction" value="bandits" />
+      <property name="IsEnemyEntity" value="true" />
+      <property name="AIPackages" value="SdcsNpcCore, SdcsBanditCombat, SdcsCover, rmSquad" />
+      <property name="MoveSpeed" value="1.65" />
+      <property name="MoveSpeedAggro" value="4.9, 4.9" />
+      <property name="MaxViewAngle" value="165" />
+      <property name="SightRange" value="55" />
+      <property name="AINoiseSeekDist" value="32" />
+      <property name="MaxHealth" value="265" />
+      <property name="ExperienceGain" value="1650" />
+      <property name="LootDropProb" value="1" />
+      <property name="BagItems" value="gunMGT2TacticalAR,meleeWpnBladeT3Machete" />
+      <property name="HarvestItems" value="ammo762mmBulletBall=150,medicalFirstAidBandage=2" />
+      <property class="ItemsOnEnterGame">
+        <property name="GameModeSurvival" value="gunMGT2TacticalAR,ammo762mmBulletBall,meleeWpnBladeT3Machete" />
+        <property name="GameModeSurvivalSP" value="gunMGT2TacticalAR,ammo762mmBulletBall,meleeWpnBladeT3Machete" />
+        <property name="GameModeSurvivalMP" value="gunMGT2TacticalAR,ammo762mmBulletBall,meleeWpnBladeT3Machete" />
+      </property>
+      <effect_group name="rmMileStats">
+        <passive_effect name="HealthMax" operation="base_set" value="265" />
+        <passive_effect name="EntityDamage" operation="perc_set" value="0.96" />
+        <passive_effect name="BlockDamage" operation="perc_set" value="0.08" />
+        <passive_effect name="LandMineImmunity" operation="base_set" value="0" />
+        <passive_effect name="PhysicalDamageResist" operation="perc_set" value="0.40" />
+      </effect_group>
+      <effect_group name="rmMileGear">
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRaiderHelmet" equip_slot="Head" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRaiderOutfit" equip_slot="Chest" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRaiderGloves" equip_slot="Hands" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRaiderBoots" equip_slot="Feet" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="AddBuff" buff="rmTrackBoss" />
+      </effect_group>
+      <property name="Titles" value="" />
+      <property name="personality" value="bandit_cold_male" />
+      <property name="SdcsArmorTier" value="3" />
+      <property name="SdcsCustomCharacters" value="false" />
+      <property name="SdcsSpawnAmmo" value="false" />
+      <property name="SdcsSpawnStock" value="" />
+      <property name="SdcsSpawnWater" value="" />
+      <property name="SdcsKeepTarget" value="0.65" />
+      <property name="LootDropEntityClass" value="rmBagCashier" />
+      <property name="SdcsDropWeaponChance" value="0.4" />
+      <property name="SdcsDropWholeChance" value="0.05" />
+      <property name="SdcsDropQuality" value="2-3" />
+      <property name="SdcsDropPartsCount" value="1-2" />
+      <property name="RMSkill" value="3" />
+      <property name="SdcsWildEngageMetres" value="55" />
+    </entity_class>
+    <entity_class name="rmRoadCaptain" extends="rmBreacher">
+      <property name="UserSpawnType" value="Menu" />
+      <property name="Faction" value="bandits" />
+      <property name="IsEnemyEntity" value="true" />
+      <property name="Hirable" value="false" />
+      <property name="SdcsSpawnMates" value="rmMileEscort:1-1" />
+    </entity_class>
+    <entity_class name="rmSentry" extends="rmMarksman">
+      <property name="UserSpawnType" value="Menu" />
+      <property name="Faction" value="bandits" />
+      <property name="IsEnemyEntity" value="true" />
+      <property name="Hirable" value="false" />
+      <property name="SdcsSentry" value="true" />
+      <property name="SdcsWildEngageMetres" value="64" />
+      <property name="Names" value="rmNickWatch" />
+    </entity_class>
+    <entity_class name="rmBagRunner" extends="EntityLootContainerRegular">
+      <property name="UserSpawnType" value="Console" />
+      <property name="LootList" value="rmPouchRunner" />
+    </entity_class>
+    <entity_class name="rmBagBruiser" extends="EntityLootContainerRegular">
+      <property name="UserSpawnType" value="Console" />
+      <property name="LootList" value="rmPouchBruiser" />
+    </entity_class>
+    <entity_class name="rmBagLookout" extends="EntityLootContainerStrong">
+      <property name="UserSpawnType" value="Console" />
+      <property name="LootList" value="rmPouchLookout" />
+    </entity_class>
+    <entity_class name="rmBagBreacher" extends="EntityLootContainerStrong">
+      <property name="UserSpawnType" value="Console" />
+      <property name="LootList" value="rmPouchBreacher" />
+    </entity_class>
+    <entity_class name="rmBagMarksman" extends="EntityLootContainerStrong">
+      <property name="UserSpawnType" value="Console" />
+      <property name="LootList" value="rmPouchMarksman" />
+    </entity_class>
+    <entity_class name="rmBagCashier" extends="EntityLootContainerBoss">
+      <property name="UserSpawnType" value="Console" />
+      <property name="LootList" value="rmPouchCashier" />
+    </entity_class>
+  </append>
+</configs>

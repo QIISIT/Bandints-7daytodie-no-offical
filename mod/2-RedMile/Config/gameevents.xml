@@ -1,0 +1,338 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/gameevents">
+    <action_sequence name="rmCallSpawn">
+      <property name="action_type" value="Game" />
+      <property name="allow_user_trigger" value="false" />
+      <property name="allow_while_dead" value="false" />
+      <action class="SpawnEntity">
+        <property name="entity_names" value="rmRunner" />
+        <property name="spawn_count" value="1" />
+        <property name="phase" value="0" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="14" />
+        <property name="max_distance" value="19" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+      </action>
+      <action class="SpawnEntity">
+        <property name="entity_names" value="rmLookout" />
+        <property name="spawn_count" value="1" />
+        <property name="phase" value="0" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="16" />
+        <property name="max_distance" value="22" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+      </action>
+    </action_sequence>
+    <action_sequence name="rmAmbushSpawn">
+      <property name="action_type" value="Game" />
+      <property name="allow_user_trigger" value="false" />
+      <property name="allow_while_dead" value="false" />
+      <action class="SpawnEntity">
+        <property name="entity_names" value="rmLookout" />
+        <property name="spawn_count" value="1" />
+        <property name="phase" value="0" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="16" />
+        <property name="max_distance" value="21" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+      </action>
+      <action class="SpawnEntity">
+        <property name="entity_names" value="rmBreacher" />
+        <property name="spawn_count" value="1" />
+        <property name="phase" value="0" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="19" />
+        <property name="max_distance" value="24" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+      </action>
+    </action_sequence>
+    <action_sequence name="rmBlackSpawn">
+      <property name="action_type" value="Game" />
+      <property name="allow_user_trigger" value="false" />
+      <property name="allow_while_dead" value="false" />
+      <action class="SpawnEntity">
+        <property name="entity_names" value="rmCashier" />
+        <property name="spawn_count" value="1" />
+        <property name="phase" value="0" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="22" />
+        <property name="max_distance" value="28" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+      </action>
+      <action class="SpawnEntity">
+        <property name="entity_names" value="rmBreacher" />
+        <property name="spawn_count" value="1" />
+        <property name="phase" value="0" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="17" />
+        <property name="max_distance" value="22" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+      </action>
+      <action class="SpawnEntity">
+        <property name="entity_names" value="rmMarksman" />
+        <property name="spawn_count" value="1" />
+        <property name="phase" value="0" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="16" />
+        <property name="max_distance" value="20" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+      </action>
+    </action_sequence>
+    <action_sequence name="rmCampSpawn">
+      <property name="action_type" value="Game" />
+      <property name="allow_user_trigger" value="false" />
+      <property name="allow_while_dead" value="false" />
+      <action class="SpawnEntity">
+        <property name="phase" value="0" />
+        <property name="entity_names" value="rmBruiser" />
+        <property name="spawn_count" value="1" />
+        <property name="add_to_group" value="rmHostiles" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="12" />
+        <property name="max_distance" value="18" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+        <property name="add_buffs" value="rmTrackGuard" />
+      </action>
+      <action class="SpawnEntity">
+        <property name="phase" value="0" />
+        <property name="entity_names" value="rmBreacher" />
+        <property name="spawn_count" value="1" />
+        <property name="add_to_group" value="rmHostiles" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="14" />
+        <property name="max_distance" value="20" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+        <property name="add_buffs" value="rmTrackGuard" />
+      </action>
+      <action class="SpawnEntity">
+        <property name="phase" value="0" />
+        <property name="entity_names" value="rmSentry" />
+        <property name="spawn_count" value="1" />
+        <property name="add_to_group" value="rmHostiles" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="18" />
+        <property name="max_distance" value="24" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+        <property name="add_buffs" value="rmTrackGuard" />
+      </action>
+      <action class="AddBuff">
+        <property name="phase" value="1" />
+        <property name="buff_name" value="rmCampLive" />
+        <requirement class="GroupLiveCount">
+          <property name="target_group" value="rmHostiles" />
+          <property name="operation" value="GT" />
+          <property name="count" value="0" />
+        </requirement>
+      </action>
+      <action class="WaitForDead">
+        <property name="phase" value="2" />
+        <property name="target_group" value="rmHostiles" />
+        <property name="phase_on_despawn" value="4" />
+      </action>
+      <action class="AddBuff">
+        <property name="phase" value="3" />
+        <property name="buff_name" value="rmcampwon" />
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmCampLive" />
+        </requirement>
+      </action>
+      <action class="RemoveBuff">
+        <property name="phase" value="4" />
+        <property name="buff_name" value="rmCampLive" />
+      </action>
+    </action_sequence>
+    <action_sequence name="rmRaidSpawn">
+      <property name="action_type" value="Game" />
+      <property name="allow_user_trigger" value="false" />
+      <property name="allow_while_dead" value="false" />
+      <action class="SpawnEntity">
+        <property name="phase" value="0" />
+        <property name="entity_names" value="rmRunner" />
+        <property name="spawn_count" value="1" />
+        <property name="add_to_group" value="rmHostiles" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="26" />
+        <property name="max_distance" value="32" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+        <property name="add_buffs" value="rmTrackGuard,rmPursuit" />
+      </action>
+      <action class="SpawnEntity">
+        <property name="phase" value="0" />
+        <property name="entity_names" value="rmLookout" />
+        <property name="spawn_count" value="1" />
+        <property name="add_to_group" value="rmHostiles" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="27" />
+        <property name="max_distance" value="33" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+        <property name="add_buffs" value="rmTrackGuard,rmPursuit" />
+      </action>
+      <action class="AddBuff">
+        <property name="phase" value="1" />
+        <property name="buff_name" value="rmRaidLive" />
+        <requirement class="GroupLiveCount">
+          <property name="target_group" value="rmHostiles" />
+          <property name="operation" value="GT" />
+          <property name="count" value="0" />
+        </requirement>
+      </action>
+      <action class="Delay">
+        <property name="phase" value="2" />
+        <property name="time" value="20" />
+      </action>
+      <action class="BeltTooltip">
+        <property name="phase" value="3" />
+        <property name="text_key" value="rmRaidNext" />
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmByFire" />
+        </requirement>
+      </action>
+      <action class="SpawnEntity">
+        <property name="phase" value="3" />
+        <property name="entity_names" value="rmMarksman" />
+        <property name="spawn_count" value="1" />
+        <property name="add_to_group" value="rmHostiles" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="28" />
+        <property name="max_distance" value="34" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+        <property name="add_buffs" value="rmTrackGuard,rmPursuit" />
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmByFire" />
+        </requirement>
+      </action>
+      <action class="SpawnEntity">
+        <property name="phase" value="3" />
+        <property name="entity_names" value="rmBreacher" />
+        <property name="spawn_count" value="1" />
+        <property name="add_to_group" value="rmHostiles" />
+        <property name="air_spawn" value="false" />
+        <property name="safe_spawn" value="false" />
+        <property name="min_distance" value="26" />
+        <property name="max_distance" value="32" />
+        <property name="spawn_type" value="NearTarget" />
+        <property name="attack_target" value="true" />
+        <property name="is_aggressive" value="false" />
+        <property name="ignore_multiplier" value="true" />
+        <property name="add_buffs" value="rmTrackGuard,rmPursuit" />
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmByFire" />
+        </requirement>
+      </action>
+      <action class="AddBuff">
+        <property name="phase" value="4" />
+        <property name="buff_name" value="rmRaidLast" />
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmByFire" />
+        </requirement>
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmRaidLive" />
+        </requirement>
+        <requirement class="GroupLiveCount">
+          <property name="target_group" value="rmHostiles" />
+          <property name="operation" value="GT" />
+          <property name="count" value="0" />
+        </requirement>
+      </action>
+      <action class="WaitForDead">
+        <property name="phase" value="5" />
+        <property name="target_group" value="rmHostiles" />
+        <property name="phase_on_despawn" value="7" />
+      </action>
+      <action class="AddBuff">
+        <property name="phase" value="6" />
+        <property name="buff_name" value="rmRaidWon" />
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmRaidLive" />
+        </requirement>
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmByFire" />
+        </requirement>
+        <requirement class="HasBuff">
+          <property name="buff_name" value="rmRaidLast" />
+        </requirement>
+      </action>
+      <action class="RemoveBuff">
+        <property name="phase" value="7" />
+        <property name="buff_name" value="rmRaidLast" />
+      </action>
+      <action class="RemoveBuff">
+        <property name="phase" value="7" />
+        <property name="buff_name" value="rmRaidLive" />
+      </action>
+    </action_sequence>
+    <action_sequence name="rmPayCamp">
+      <property name="action_type" value="Game" />
+      <property name="allow_user_trigger" value="false" />
+      <property name="allow_while_dead" value="false" />
+      <action class="AddItems">
+        <property name="phase" value="0" />
+        <property name="added_items" value="casinoCoin,resourceRepairKit,medicalFirstAidBandage,ammo9mmBulletBall" />
+        <property name="added_item_counts" value="450,2,2,45" />
+      </action>
+    </action_sequence>
+    <action_sequence name="rmPayRaid">
+      <property name="action_type" value="Game" />
+      <property name="allow_user_trigger" value="false" />
+      <property name="allow_while_dead" value="false" />
+      <action class="AddItems">
+        <property name="phase" value="0" />
+        <property name="added_items" value="casinoCoin,resourceForgedIron,ammoShotgunShell,resourceDuctTape" />
+        <property name="added_item_counts" value="350,20,20,4" />
+      </action>
+    </action_sequence>
+  </append>
+</configs>

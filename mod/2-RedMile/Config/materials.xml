@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/materials">
+    <material id="MrmRivet">
+      <property name="damage_category" value="metal" />
+      <property name="surface_category" value="metal" />
+      <property name="forge_category" value="iron" />
+      <property name="Hardness" value="1" type="float" />
+      <property name="stepsound" value="metal" />
+      <property name="stability_glue" value="300" />
+      <property name="Mass" value="4" type="int" />
+      <property name="MaxDamage" value="320" />
+      <property name="Experience" value="1" />
+    </material>
+    <material id="MrmPly">
+      <property name="damage_category" value="wood" />
+      <property name="surface_category" value="wood" />
+      <property name="forge_category" value="wood" />
+      <property name="Hardness" value="1" type="float" />
+      <property name="stepsound" value="wood" />
+      <property name="stability_glue" value="150" />
+      <property name="Mass" value="3" type="int" />
+      <property name="MaxDamage" value="320" />
+      <property name="Experience" value="1" />
+    </material>
+  </append>
+</configs>

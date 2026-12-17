@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/items">
+    <item name="rmCall">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmCall" />
+      <property name="DescriptionKey" value="rmCallDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmCall" />
+        <property name="PromptDescription" value="rmCallConfirm" />
+        <requirement name="!InSafeZone" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+        <requirement name="!HasBuff" buff="rmBusy,rmCallWarn,rmBlackWarn,rmAmbushWarn,rmRaidWarn,rmCampWarn,rmCampLive,rmRaidLive" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmCallWarn" />
+      </effect_group>
+    </item>
+    <item name="rmBlack">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmBlack" />
+      <property name="DescriptionKey" value="rmBlackDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmBlack" />
+        <property name="PromptDescription" value="rmBlackConfirm" />
+        <requirement name="!InSafeZone" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+        <requirement name="!HasBuff" buff="rmBusy,rmCallWarn,rmBlackWarn,rmAmbushWarn,rmRaidWarn,rmCampWarn,rmCampLive,rmRaidLive" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmBlackWarn" />
+      </effect_group>
+    </item>
+    <item name="rmTag">
+      <property name="CreativeMode" value="Player" />
+      <property name="HoldType" value="45" />
+      <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab" />
+      <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab" />
+      <property name="Material" value="Mmetal" />
+      <property name="CustomIcon" value="rmTag" />
+      <property name="DescriptionKey" value="rmTagDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="Weight" value="0" />
+      <property name="Stacknumber" value="50" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="coins_grab" />
+      <property name="SoundPlace" value="coins_place" />
+      <property name="SellableToTrader" value="true" />
+      <property name="EconomicValue" value="180" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="UseAnimation" value="false" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmTagChallenge" />
+        <property name="PromptDescription" value="rmTagConfirm" />
+        <requirement name="!HasBuff" buff="rmWanted,rmRaidWarn,rmRaidLock,rmRaidLive" />
+        <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmWanted" />
+      </effect_group>
+    </item>
+    <item name="rmCache">
+      <property name="CreativeMode" value="Player" />
+      <property name="HoldType" value="45" />
+      <property name="Meshfile" value="@:Other/Items/Misc/sackPrefab.prefab" />
+      <property name="DropMeshfile" value="@:Other/Items/Misc/sack_droppedPrefab.prefab" />
+      <property name="Material" value="Mmetal" />
+      <property name="CustomIcon" value="rmCache" />
+      <property name="DescriptionKey" value="rmCacheDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="Weight" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="ammobox_grab" />
+      <property name="SoundPlace" value="ammobox_place" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="ItemTypeIcon" value="bundle" />
+      <property class="Action0">
+        <property name="Class" value="OpenBundle" />
+        <property name="Delay" value="0" />
+        <property name="Sound_start" value="open_cash_register" />
+        <property name="Create_item" value="casinoCoin,ammo762mmBulletBall,medicalFirstAidKit,resourceRepairKit,resourceForgedSteel" />
+        <property name="Create_item_count" value="750,60,2,3,6" />
+      </property>
+    </item>
+    <item name="rmMap">
+      <property name="Extends" value="questMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmMap" />
+      <property name="DescriptionKey" value="rmMapDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="EconomicValue" value="0" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="Stacknumber" value="5" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="QuestGiven" value="rmCampJob" />
+        <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+        <requirement name="!HasBuff" buff="rmcampwon,rmCampWarn,rmCampLive" />
+      </property>
+    </item>
+    <item name="rmIntel">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmIntel" />
+      <property name="DescriptionKey" value="rmIntelDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmIntel" />
+        <property name="PromptDescription" value="rmIntelConfirm" />
+        <requirement name="!InSafeZone" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="SandboxOptionBool" option="EnemySpawnMode" />
+        <requirement name="!HasBuff" buff="rmScan,rmScanLock,rmRaidWarn,rmRaidLive,rmCampLive" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmScan" />
+      </effect_group>
+    </item>
+  </append>
+</configs>

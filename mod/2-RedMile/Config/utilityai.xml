@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<configs>
+  <append xpath="/utility_ai/ai_packages">
+    <ai_package name="rmSquad">
+      <!-- band: ENGAGE. Yield to defence, knockdown and healing. -->
+      <action name="rmMove" weight="6.45" entity_filter="IsSelf">
+        <task class="RedMileStep, RedMile" />
+        <consideration class="SdcsMayAct, NPCSdcsCharacters" />
+        <consideration class="RedMileOrder, RedMile" />
+        <consideration class="SelfNotHasBuff, SCore" buffs="SdcsIsHealing,buffHitStun" />
+      </action>
+    </ai_package>
+  </append>
+</configs>

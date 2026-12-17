@@ -1,0 +1,23 @@
+<svg viewBox="0 0 524 123" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Red Mile">
+ <title>Red Mile</title>
+ <g transform="translate(4 3)">
+  <path d="M17 1H72L88 17V96L71 114H17L1 97V18Z" fill="#191917" stroke="#24201c" stroke-width="3"/>
+  <path d="M19 7H70L82 20V93L68 107H20L7 94V20Z" fill="#c52a13"/>
+  <path d="M17 30L31 20H56L72 30L68 54L57 61V73H50V64H47V75H41V64H38V73H31V61L21 55Z" fill="#fff1d6"/>
+  <path d="M23 34L40 42L39 48L34 50L26 45ZM65 34L48 42L49 48L54 50L62 45ZM44 50L40 57H48Z" fill="#241b17"/>
+  <circle cx="15" cy="22" r="3" fill="#2a1f18"/><circle cx="73" cy="22" r="3" fill="#2a1f18"/>
+  <path fill="#211d1a" d="M7 79H82V93L77 98H12L7 94Z"/>
+  <path fill="#feb850" d="M14 98L24 79H33L23 98ZM32 98L42 79H51L41 98ZM50 98L60 79H69L59 98Z"/>
+ </g>
+ <g fill="#24201c" transform="translate(111 21) skewX(-5)" fill-rule="evenodd">
+  <path d="M0 0H43L54 11V39L45 48L56 82H36L26 51H20V82H0ZM20 17V35H31L35 31V21L31 17Z"/>
+  <path d="M63 0H112V17H83V32H108V49H83V65H112V82H63Z"/>
+  <path d="M121 0H162L175 13V69L162 82H121ZM141 17V65H150L155 60V22L150 17Z"/>
+  <g fill="#c52a13">
+   <path d="M196 0H220L231 39L242 0H266V82H247V44L236 82H226L215 44V82H196Z"/>
+   <path d="M277 0H297V82H277Z"/>
+   <path d="M308 0H328V65H352V82H308Z"/>
+   <path d="M360 0H409V17H380V32H405V49H380V65H409V82H360Z"/>
+  </g>
+ </g>
+</svg>
