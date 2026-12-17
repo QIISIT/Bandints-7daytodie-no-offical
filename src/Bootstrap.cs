@@ -5,7 +5,7 @@ using UnityEngine;
 using System.Reflection;
 
 [assembly: AssemblyTitle("Red Mile Bandits")]
-[assembly: AssemblyVersion("0.9.0.0")]
+[assembly: AssemblyVersion("0.10.0.0")]
 [assembly: AssemblyDescription("Red Mile • 7 Days to Die 3.5 • tactical encounters and field equipment")]
 
 namespace RedMile {
@@ -17,10 +17,16 @@ namespace RedMile {
         public void InitMod(Mod mod) {
             Root=mod.Path;
             Veterans.Install();
+            MapSites.Install();
+            Team.Install();
+            Convoys.AssignFaction=Team.Assign;
+            Convoys.IsAlly=Team.IsAlly;
+            Convoys.Install();
+            ModEvents.GameStartDone.RegisterHandler(Outposts.Ready);
             ModEvents.EntityKilled.RegisterHandler(Encounters.Killed);
             ModEvents.GameUpdate.RegisterHandler(Tick);
             ModEvents.GameShutdown.RegisterHandler(Quit);
-            Log.Out("[RedMile] 0.9.0 | tactical encounters loaded");
+            Log.Out("[RedMile] 0.10.0 | tactical encounters loaded");
         }
         void Tick(ref ModEvents.SGameUpdateData data) {
             World w=GameManager.Instance==null ? null : GameManager.Instance.World;
@@ -36,7 +42,12 @@ namespace RedMile {
                     Signals.Tick(w);
                 }
             } catch(Exception e) { Report("beacon",now,e); }
+            try {if(!w.IsRemote())Team.Tick(w,now);}catch(Exception ex){Report("factions",now,ex);}
             try {if(!w.IsRemote())Outposts.Tick(w,now);}catch(Exception ex){Report("outposts",now,ex);}
+            try {if(!w.IsRemote())BaseMoon.Tick(w,now);}catch(Exception ex){Report("blood moon",now,ex);}
+            try {if(!w.IsRemote())War.Tick(w,now);}catch(Exception ex){Report("war",now,ex);}
+            try {if(!w.IsRemote())Convoys.Tick(w,now);}catch(Exception ex){Report("patrol",now,ex);}
+            try {Story.Tick(w,now);}catch(Exception ex){Report("88.7",now,ex);}
             if(!GameManager.IsDedicatedServer) {
                 try{wardrobe.Update(w,now);} catch(Exception e){wardrobe.Disable(e);}
             }
@@ -51,7 +62,7 @@ namespace RedMile {
         }
         void Clear() {
             if(world!=null)Signals.Forget(world);
-            Outposts.Clear();Pennants.Clear(world);Squad.Reset();wardrobe.Clear();
+            Story.Clear(world);Convoys.Clear(world);War.Clear();BaseMoon.Clear();Team.Clear(world);Outposts.Clear();Pennants.Clear(world);Squad.Reset();wardrobe.Clear();
             world=null;
         }
         void Quit(ref ModEvents.SGameShutdownData data){ Clear(); Signals.Reset(); }

@@ -1,5 +1,8 @@
 const $=s=>document.querySelector(s);
 const $$=s=>Array.from(document.querySelectorAll(s));
+const worldKeys=['sites', 'patrol', 'interval', 'minLevel', 'jeep', 'crates', 'raids', 'moon', 'cap'];
+const worldFields=worldKeys.map(key=>$('#'+key));
+function worldValues(){return worldFields.map(el=>el.type==='checkbox'?Number(el.checked):Number(el.value))}
 const camps = ['fortMode','spacing','days'].map(k=>$('#'+k));
 function postValues(){return camps.map(el=>Number(el.value))}
 const controls=['rate','chance','level','quiet','skill'].map(k=>$('#'+k));
@@ -23,7 +26,20 @@ function label(){
   $('#spacing').disabled=$('#days').disabled=mode===0;
   $('#daysOut').textContent=days+' дн.';
   $('#spacingOut').textContent=num(spacing)+' м';
-  $('#fortInfo').textContent=mode===0?'Новые заставы отключены. Уже поставленные блоки остаются в мире.':(mode===1?'Гарнизоны появляются с 4-го уровня. Приёмник доступен и раньше.':'Заставы появляются только при включении приёмника.')+' Между ними будет не меньше '+spacing+' м. После зачистки смена может вернуться через '+days+' игровых суток.';
+  const [sites,patrol,interval,minLevel,jeep,crates,raids,moon,cap]=worldValues();
+  $('#sites').disabled=mode===0;
+  $('#sitesOut').textContent=mode===0?'0':sites<0?'По площади':sites+' шт.';
+  $('#intervalOut').textContent=interval+' мин';
+  $('#minLevelOut').textContent=minLevel+' ур.';
+  $('#cratesOut').textContent=crates+'%';
+  $('#capOut').textContent=cap===0?'Как у игрока':String(cap);
+  $('#cap').disabled=mode===0||!moon;
+  $('#moon').disabled=$('#raids').disabled=mode===0;
+  $('#interval').disabled=!patrol;
+  $('#minLevel').disabled=$('#jeep').disabled=!patrol&&!crates;
+  $('#fortInfo').textContent=mode===0?'Заставы выключены. В существующих мирах постройки остаются. Задание Рады ждёт включения баз.':(sites===0?'Генерация карты пропустит новые заставы. ':sites<0?'При генерации мира на 4 км цель — 6 застав. ':'При генерации движок попробует разместить '+sites+' застав. ')+(mode===1?'На старых картах поиск площадки начинается с 4-го уровня, по перехвату или письму.':'На старых картах площадку ищут только по перехвату или письму.');
+  $('#roadInfo').textContent=(patrol?'Патрули с '+minLevel+'-го уровня. После отправки — пауза '+interval+' мин. ':'Бродячие отряды выключены. ')+(crates?'Вероятность выезда к грузу '+crates+'%. ':'За грузом никто не придёт. ')+((patrol||crates)&&!jeep?'Отряды идут пешком.':'');
+  $('#siegeInfo').textContent=mode===0?'':(raids?'Фракции захватывают посты. ':'Налёты на посты отключены. ')+(moon?(cap?'Предел '+cap+' зомби на пост. Также действует лимит мира.':'Орда у базы использует лимит на игрока и свободные места в мире.'):'На посты не идут волны Кровавой луны.');
   $('#feedback').textContent='';
 }
 function num(x){return x.toLocaleString('ru-RU',{maximumFractionDigits:2})}
@@ -32,15 +48,16 @@ $$('[data-profile]').forEach(button=>button.addEventListener('click',()=>{
   controls.forEach((c,i)=>c.value=vals[i]);
   label();
 }));
-[...controls,...camps].forEach(c=>c.addEventListener('input',label));
+[...controls,...camps,...worldFields].forEach(c=>c.addEventListener('input',label));
 $('#onlyMile').addEventListener('change',label);
 $('#reset').addEventListener('click',()=>{
   $('#onlyMile').checked=false;
+  worldFields.forEach((el,i)=>{if(el.type==='checkbox')el.checked=!!worldDefaults[i];else el.value=worldDefaults[i]});
   camps.forEach((el,i)=>el.value=[1,520,5][i]);
   $('[data-profile="normal"]').click();
 });
 $('#download').addEventListener('click',()=>{
-  const bytes=pack(parameters(...currentValues(),$('#onlyMile').checked,...postValues()));
+  const bytes=pack(parameters(...currentValues(),$('#onlyMile').checked,...postValues(),worldValues()));
   const a=document.createElement('a');
   a.href=URL.createObjectURL(new Blob([bytes],{type:'application/zip'}));
   a.download='3-RedMileRules.zip';document.body.append(a);a.click();
@@ -68,3 +85,20 @@ $$('[data-site]').forEach(button=>button.addEventListener('click',()=>{
 }));
 $('#hidePhoto').addEventListener('click',()=>photo.close());
 photo.addEventListener('click',event=>{if(event.target===photo)photo.close()});
+// Command filter
+const panels=$$('#manual details');
+const initiallyOpen=panels.map(el=>el.open);
+$('#findCmd').addEventListener('input',function(){
+  const word=this.value.trim().toLocaleLowerCase('ru');
+  let total=0;
+  panels.forEach((panel,i)=>{
+    let matched=0;
+    for(const row of panel.querySelectorAll('.entry')){
+      const haystack=row.querySelector('code').textContent+' '+row.querySelector('p').textContent;
+      row.hidden=!haystack.toLocaleLowerCase('ru').includes(word);
+      if(!row.hidden)matched++;
+    }
+    total+=matched;panel.hidden=!matched;panel.open=word?!!matched:initiallyOpen[i];
+  });
+  $('#noCmd').hidden=total>0;
+});

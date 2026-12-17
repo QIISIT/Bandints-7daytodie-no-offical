@@ -397,16 +397,16 @@ def body(role):
     return pieces[start:]
 bones=('LeftArm','RightArm','Spine3','Head','Neck','Hips','LeftForeArm','RightForeArm','LeftUpLeg','RightUpLeg','LeftLeg','RightLeg','LeftFoot','RightFoot')
 blue={'Iron':'Кованая сталь','Duck':'Брезент','Amber':'Янтарное стекло','Rubber':'Каучук','Smoke':'Дымчатое стекло'}
-def write_rmc(path):
+def write_rmc(path,roles=profiles,assemble=body):
     path.parent.mkdir(exist_ok=True,parents=True)
     with path.open('wb') as f:
         def pack(t,*a):f.write(struct.pack('<'+t,*a))
         def key(text):data=text.encode('ascii');pack('B',len(data));f.write(data)
-        f.write(b'RMC1');pack('B',len(profiles))
-        for role in profiles:
+        f.write(b'RMC1');pack('B',len(roles))
+        for role in roles:
             data=defaultdict(list)
             pieces.clear()
-            for p in body(role):
+            for p in assemble(role):
                 data[bones.index(p.module),p.surface].append(p)
             key('rm'+role)
             assert 0<len(data)<=110

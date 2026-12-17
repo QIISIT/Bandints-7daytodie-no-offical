@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'sha256-@@hash@@'; form-action 'none'; base-uri 'none'; connect-src 'none'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Красная миля · Проверка установки</title>
+<style>
+*{box-sizing:border-box} :root{color-scheme:dark;--h:#f9f0e1;--para:#b9c0ba;--bg:#121516;--accent:#ff7151;--ok:#92dca6;--warning:#ffd182;--line:#3b4140;--mono:"Cascadia Mono","DejaVu Sans Mono",monospace}
+body{margin:0;background:var(--bg);color:var(--h);font:16px/1.55 "Segoe UI","Liberation Sans",Arial,sans-serif;border-top:5px solid var(--accent)}
+main{width:min(990px,91%);margin:0 auto 40px}
+header,footer,.line,.tool{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+header{padding:19px 0 17px;border-bottom:1px solid var(--line)} header strong{letter-spacing:.09em;font-size:14px} header small,.kicker,b,footer{font:13px/1.5 var(--mono)}
+em{color:var(--accent);font-style:normal} .line{flex-wrap:nowrap;padding:34px 0 26px;position:relative}
+.line img{width:145px;object-fit:contain;filter:drop-shadow(0 14px 9px #08090990);transform:rotate(8deg);margin-right:26px}
+h1,h2,p{margin:0} h1{font-size:clamp(35px,5.4vw,59px);letter-spacing:-.045em;line-height:1.01;margin-bottom:14px}h2{font-size:23px;letter-spacing:-.02em}
+p{max-width:680px;color:var(--para)}a{color:var(--warning);text-underline-offset:4px}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:16px}.box{padding:23px 24px 21px;background:#1d2122;border:1px solid var(--line);border-radius:8px;display:flex;flex-direction:column;min-width:0}
+.kicker{color:var(--accent);margin-bottom:8px}.box>p{margin:8px 0 19px;font-size:15px}
+.tool{margin-top:0}button{border:0;background:var(--accent);padding:12px 19px;color:#121516;font-family:inherit;font-weight:750;font-size:16px;cursor:pointer;border-radius:4px}button:hover{background:#ff9c83}button:disabled{opacity:.5;cursor:progress}
+#logpick{color:var(--h);background:transparent;border:1px solid #818d86}#logpick:hover{background:#343a3a}button:focus-visible{outline:3px solid var(--warning);outline-offset:3px}
+.results:not(:empty){padding-top:20px} .row{border-top:1px solid var(--line);padding:13px 0 9px;overflow-wrap:anywhere}
+.row b{display:block;color:var(--para);font-weight:bold;margin-bottom:5px} .row p{font-size:14px;line-height:1.48}.row b.ok{color:var(--ok)}.row b.warn{color:var(--warning)}.row b.fail{color:#ff9078}
+.details{margin-top:18px;border-left:3px solid var(--warning);background:#212425;padding:18px 24px;font-size:15px}.details strong{display:block;margin:0 0 3px}.details p{max-width:100%}code{color:var(--h);font:14px var(--mono)}
+footer{margin-top:25px;padding-top:17px;border-top:1px solid var(--line);color:var(--para)}#reset{font:inherit;color:var(--para);border-bottom:1px dotted var(--para);background:none;padding:0 0 2px;border-radius:0}
+@supports (grid-template-rows:subgrid){@media(min-width:731px){.board{grid-template-rows:repeat(5,auto);row-gap:0}.box{display:grid;grid-row:span 5;grid-template-rows:subgrid;align-content:start}}}
+@media(max-width:730px){.board{grid-template-columns:1fr}.line img{display:none}.box{padding:18px}.line{padding:26px 0 18px}.details{padding:15px}header{gap:6px}footer{font-size:12px}}
+</style>
+<main>
+<header><strong>КРАСНАЯ <em>МИЛЯ</em> &nbsp; / &nbsp; 88,7</strong><small>V3.5 b16 &nbsp; · &nbsp; MOD 0.10.0</small></header>
+<section class="line"><div><h1>Проверка установки</h1><p>Сверь файлы после распаковки и узнай, какие текстуры выбрала игра. Проверки независимы. Страница работает локально, ничего не отправляет и не меняет файлы.</p></div><img src="data:image/png;base64,@@radio@@" alt=""></section>
+<div class="board">
+<section class="box">
+<div class="kicker">01 &nbsp; / &nbsp; ПЕРЕД ЗАПУСКОМ</div>
+<h2>Папка Mods</h2>
+<p>Выбери общую папку модов. Браузер может назвать это загрузкой. Страница читает только файлы «Красной мили», её дополнений и ключевые файлы SCore и NPCCore.</p>
+<div class="tool"><button id="pick">Выбрать Mods</button><input hidden id="files" type="file" multiple webkitdirectory></div>
+<div id="install" class="results" aria-live="polite"></div>
+</section>
+<section class="box">
+<div class="kicker">02 &nbsp; / &nbsp; ПОСЛЕ ВХОДА В МИР</div>
+<h2>Журнал клиента</h2>
+<p>Открой свежий <code>output_log*.txt</code> или <code>Player.log</code> из папки журналов игры. Здесь появятся только показатели мода. Имена, адреса и строки журнала останутся скрыты.</p>
+<div class="tool"><button id="logpick">Выбрать журнал</button><input hidden id="log" type="file" accept=".txt,.log"></div>
+<div id="runtime" class="results" aria-live="polite"></div>
+</section>
+</div>
+<noscript>Для локальной проверки нужен JavaScript.</noscript>
+<div class="details"><strong>Что означают результаты</strong><p>Сравнение SHA‑256 показывает совпадение с готовой сборкой. Собственные правки или другая версия могут дать расхождения. За загрузку моделей отвечает графический клиент. Его журнал позволяет проверить карты и уровни детализации, но не измеряет FPS.</p></div>
+<footer><a href="START.html">Гид и настройка сложности ↗</a><button id="reset">Сбросить проверку</button><span>БЕЗ СЕТИ &nbsp; / &nbsp; SHA-256</span></footer>
+</main>
+<script>@@script@@</script>
+</html>

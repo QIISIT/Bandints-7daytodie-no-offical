@@ -8,9 +8,11 @@
 
 - В Git лежат написанные для мода C#, патчи XML, строки локализации, схемы построек, исходники материалов, моделей и анимации, генератор звука, руководство и иллюстрации.
 - Файлы игрового движка и сервера, дампы конфигураций, декомпилированный код, исходники сторонних модов, карты мира и сохранения в проект не входят. Имена типов, предметов и блоков в патчах служат для совместимости.
+- Три оригинальных префаба формируются из планов `Forts/Post*.rmf` через API редактора. Файлы форматов TTS, INS и NIM описывают наши постройки. Чужие схемы зданий в проект не копировались.
 - В релизе дополнительно есть собранные библиотеки самого мода, его модели, текстуры и ролик. Мод подключается к локальной установке через штатную загрузку модов и комплектный Harmony. Тестовая среда в релиз не входит.
-- Узоры ткани, металл, эмаль и знаки создаются процедурно. Предметы и демонстрационные сцены смоделированы в Blender. Концептуальные референсы не входят в игровые файлы. Все звуки заставки синтезированы программно.
-- Используемые при рендере шрифты устанавливаются отдельно. В репозитории нет файлов шрифтов. При наличии используются Open Sans Condensed и DejaVu Sans.
+- Узоры ткани, металл, эмаль и знаки создаются процедурно. Предметы и демонстрационные сцены смоделированы в Blender. Концептуальные референсы не входят в игровые файлы. Музыка и шумы созданы кодом.
+- Русский голос Рады создан локально в [Qwen3-TTS VoiceDesign](https://huggingface.co/Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign) по описанию вымышленного персонажа без клонирования чьей-либо речи. В проект включён подготовленный синтетический дубль. Веса модели и средства синтеза в комплект не входят. Также написан альтернативный формантный синтезатор.
+- Используемые при рендере шрифты устанавливаются отдельно. В репозитории нет файлов шрифтов. Используются [Open Sans](https://github.com/googlefonts/opensans) и [DejaVu](https://dejavu-fonts.github.io/). Подробности в [рабочем процессе фильма](../film/README.md).
 
 ## Где узнать условия
 
@@ -21,4 +23,4 @@
 
 ## English
 
-Red Mile is a free, unofficial fan mod. The Fun Pimps did not create, sponsor or endorse it. A legitimate copy of 7 Days to Die is required. The MIT license covers the project's own contributions only. The game, trademarks, development tools and dependencies retain their own rights and terms. The public source tree and releases contain no game binaries, game assets, decompiled game code or third-party core mods. See the terms and original download pages linked above.
+Red Mile is a free, unofficial fan mod. The Fun Pimps did not create, sponsor or endorse it. A legitimate copy of 7 Days to Die is required. The MIT license covers the project's own contributions only. The game, trademarks, development tools and dependencies retain their own rights and terms. The operator’s voice was generated locally with Qwen3-TTS VoiceDesign from a fictional character description. No speaker recording or voice cloning was used. The public source tree and releases contain no game binaries, game assets, decompiled game code or third-party core mods. See the terms and original download pages linked above.

@@ -7,7 +7,7 @@ root=Path(__file__).resolve().parents[1]
 mod=Path(sys.argv[1]) if len(sys.argv)>1 else root/'build/2-RedMile'
 roles={'rm'+i for i in 'Runner Bruiser Lookout Breacher Marksman Cashier RoadCaptain Sentry'.split()}
 surfaces=set('Mile Badge Pine Cinder Dune Iron Leather Smoke Rubber Soot Duck Amber Brass Steel Kerchief'.split())
-def geometry(file,body):
+def geometry(file,body,operator=False):
     raw=file.read_bytes()
     assert len(raw)<32*1024*1024
     pos=0
@@ -19,17 +19,18 @@ def geometry(file,body):
     def key():return grab(grab(1)[0]).decode('ascii')
     assert grab(4)==(b'RMC1' if body else b'RMG3')
     count=grab(1)[0]
-    assert count==len(roles)
+    expected={"rmRada"} if operator else roles
+    assert count==len(expected)
     totals=Counter()
     for _ in range(count):
         name=key()
-        assert name in roles and name not in totals
+        assert name in expected and name not in totals
         slots=set()
         pieces=grab(1)[0]
         assert 0<pieces<=(110 if body else 30)
         for i in range(pieces):
             slots.add(grab(1)[0])
-            assert key() in surfaces
+            assert key() in (surfaces|({"Turquoise","Broadcast"} if operator else set()))
             n,k=struct.unpack('<2H',grab(4))
             assert 2<n<65535 and 0<k<50000
             totals[name]+=n
@@ -74,16 +75,17 @@ assert XML.parse(mod/'ModInfo.xml').find('Name').get('value')=='2-RedMile'
 lines=list(csv.DictReader((mod/'Config/Localization.csv').read_text(encoding='utf-8-sig').splitlines()))
 assert len(lines)==len(set(row['Key'] for row in lines)) and all(row['english'] and row['russian'] for row in lines)
 icons=list((mod/'UIAtlases/ItemIconAtlas').glob('*.png'))
-assert len(icons)==7
+assert len(icons)==14
 for f in icons:texture(f,True)
 g=mod/'Gear'
 def read(suffix):
     return geometry(g/('RoadCrew'+suffix+'.rmc'),True)+geometry(g/('RoadKit'+suffix+'.rmg'),False)
 close,far=read(''),read('Far')
+assert 25000<geometry(g/'Radio.rmc',True,True)['rmRada']<60000
 assert all(0<far[item]<close[item]*.4<68000 for item in roles)
 assert (g/'Distance.sha256').read_text().splitlines()==[hashlib.sha256((g/s).read_bytes()).hexdigest() for s in ['RoadKit.rmg','RoadCrew.rmc']]
 maps=list(g.glob('*.png'))+list((mod/'Forts').glob('*.png'))
-assert len(maps)==32
+assert len(maps)==37
 for f in maps:texture(f)
 for folder in ['HD','UHD']:
     directory=root/'packs'/folder

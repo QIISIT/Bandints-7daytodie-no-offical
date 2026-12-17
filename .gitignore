@@ -34,6 +34,7 @@
 *.blend*
 *.pyc
 *.wav
+!/film/rada-voice.wav
 *.webm
 *.mp4
 *.rmg
@@ -55,3 +56,4 @@
 .env*
 .DS_Store
 Thumbs.db
+/inspection/CHECK.html

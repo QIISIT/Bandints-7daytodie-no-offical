@@ -27,4 +27,28 @@
       <ingredient name="resourcePaper" count="1" />
     </recipe>
   </append>
+  <append xpath="/recipes">
+    <recipe name="rmPledgeMile" count="1" craft_time="3" always_unlocked="true">
+      <ingredient name="resourcePaper" count="1" />
+      <ingredient name="resourceCloth" count="2" />
+      <ingredient name="rmTag" count="1" />
+    </recipe>
+    <recipe name="rmPledgeBreakers" count="1" craft_time="3" always_unlocked="true">
+      <ingredient name="resourcePaper" count="1" />
+      <ingredient name="resourceCloth" count="2" />
+      <ingredient name="rmTag" count="1" />
+    </recipe>
+    <recipe name="rmRelease" count="1" craft_time="3" always_unlocked="true">
+      <ingredient name="resourcePaper" count="1" />
+    </recipe>
+    <recipe name="rmFollow" count="1" craft_time="3" always_unlocked="true">
+      <ingredient name="resourcePaper" count="1" />
+    </recipe>
+    <recipe name="rmHold" count="1" craft_time="3" always_unlocked="true">
+      <ingredient name="resourcePaper" count="1" />
+    </recipe>
+    <recipe name="rmDismiss" count="1" craft_time="3" always_unlocked="true">
+      <ingredient name="resourcePaper" count="1" />
+    </recipe>
+  </append>
 </configs>

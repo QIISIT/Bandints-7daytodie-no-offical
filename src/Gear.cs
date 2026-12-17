@@ -15,8 +15,18 @@ namespace RedMile {
             public Mesh Mesh;
             public string[] Names;
             public bool Complete;
-            Material[] materials;
-            public Material[] Coats(KitBank bank){
+            Material[] materials,alternate;
+            public Material[] Coats(KitBank bank,int side){
+                if(side==1){
+                    if(alternate==null){
+                        alternate=new Material[Names.Length];
+                        for(int i=0;i<Names.Length;i++){
+                            string key=Names[i];
+                            alternate[i]=bank.Paint(key=="Mile"?"Patina":key=="Kerchief"?"Icewrap":key=="Badge"?"Breaker":key);
+                        }
+                    }
+                    return alternate;
+                }
                 if(materials==null){
                     materials=new Material[Names.Length];
                     for(int i=0;i<Names.Length;i++)materials[i]=bank.Paint(Names[i]);
@@ -33,12 +43,12 @@ namespace RedMile {
             public List<string> keys=new List<string>();
             public Dictionary<string,List<int>> sections=new Dictionary<string,List<int>>();
             public int mask;
-            public void Read(BinaryReader br, bool body) {
+            public void Read(BinaryReader br, bool body,bool radio=false) {
                 int k=br.ReadByte();Check(k>=1 && k<=(body?110:30));
                 int slots=body?14:3;
                 for(int i=0;i<k;i++) {
                     byte slot=br.ReadByte();string key=ReadKey(br);
-                    Check(slot<slots && Array.IndexOf(Surfaces,key)>=0);
+                    Check(slot<slots && (Array.IndexOf(Surfaces,key)>=0 || (radio && (key=="Turquoise" || key=="Broadcast"))));
                     mask|=1<<slot;
                     int v=br.ReadUInt16(),f=br.ReadUInt16(),offset=positions.Count;
                     Check(v>2 && v<65535 && f>0 && f<50000 && offset+v<170000);
@@ -79,7 +89,11 @@ namespace RedMile {
         readonly Dictionary<string,Material> paints=new Dictionary<string,Material>();
         readonly List<Obj> owned=new List<Obj>();
         static string Root { get {return Path.Combine(Entry.Root,"Gear");} }
-        public Skin Parts(string role){return gear[role];}
+        Skin radio;
+        public bool CanDress(string role){
+            return role=="rmRada"?radio!=null:gear.ContainsKey(role);
+        }
+        public Skin Parts(string role){return role=="rmRada"?radio:gear[role];}
         public Skin Distance(string role){
             Skin far;
             return reduced.TryGetValue(role,out far)?far:null;
@@ -151,10 +165,31 @@ namespace RedMile {
                 yield return null;
             }
         }
+        // Rada has her own unarmed costume. The combat roster, weapon tracks
+        // and faction hooks must never adopt the operator as a soldier.
+        void ReadOperator(){
+            string file=Path.Combine(Root,"Radio.rmc");
+            if(!File.Exists(file))return;
+            try{
+                using(var stream=File.OpenRead(file))
+                using(var br=new BinaryReader(stream)){
+                    Check(stream.Length<8*1024*1024 && Encoding.ASCII.GetString(br.ReadBytes(4))=="RMC1");
+                    Check(br.ReadByte()==1 && ReadKey(br)=="rmRada");
+                    var model=new Draft();
+                    model.Read(br,true,true);
+                    Check(model.mask==16383 && stream.Position==stream.Length);
+                    radio=model.Upload("Radio operator",owned,true);
+                }
+            }catch(Exception ex){
+                Log.Warning("[RedMile] Radio outfit skipped. "+ex.GetType().Name);
+            }
+        }
         IEnumerator Prepare(){
             bool full=File.Exists(Source(true,false));
             var main=ReadLevel(full,false);
             try {while(main.MoveNext())yield return null;} finally {(main as IDisposable)?.Dispose();}
+            ReadOperator();
+            yield return null;
             if(!full || !File.Exists(Source(false,true)) || !File.Exists(Source(true,true)))yield break;
             var detail=ReadLevel(true,true);
             try {
@@ -211,6 +246,11 @@ namespace RedMile {
             tex.name="RedMile / "+name;
             textures[name]=tex;return tex;
         }
+        void Dye(string name,string original,Color tint){
+            var m=new Material(paints[original]);m.name="RedMile / "+name;
+            m.SetColor(m.HasProperty("_BaseColor")?"_BaseColor":"_Color",tint);
+            owned.Add(m);paints.Add(name,m);
+        }
         public IEnumerator Load(){
             var shader=Shader.Find("Standard");
             if(!shader || !shader.isSupported)shader=Shader.Find("Universal Render Pipeline/Lit");
@@ -220,10 +260,11 @@ namespace RedMile {
             var prep=Prepare();
             try {while(prep.MoveNext())yield return null;} finally {(prep as IDisposable)?.Dispose();}
             var materials=new List<string>(Surfaces);
+            materials.AddRange(new[]{"Patina","Icewrap","Breaker"});
             if(File.Exists(Path.Combine(Entry.Root,"Forts","Signs_C.png")))materials.Add("Signs");
             foreach(string key in materials) {
                 string albedo=key=="Steel"?"Brass":key=="Soot"?"Leather":key=="Rubber"?"Duck":key=="Smoke"?"Amber":key;
-                string family=albedo=="Dune"||albedo=="Cinder"?"Pine":albedo;
+                string family=albedo=="Dune"||albedo=="Cinder"?"Pine":albedo=="Patina"?"Mile":albedo=="Icewrap"?"Kerchief":albedo;
                 var color=Map(albedo+"_C",false);yield return null;
                 var normal=Map(family+"_N",true);yield return null;
                 var props=Map(family+"_M",true);yield return null;
@@ -244,11 +285,15 @@ namespace RedMile {
                     m.EnableKeyword("_METALLICGLOSSMAP");m.EnableKeyword("_METALLICSPECGLOSSMAP");
                 }
             }
+            if(radio!=null){
+                Dye("Turquoise","Dune",new Color(.076f,.46f,.652f,1));
+                Dye("Broadcast","Icewrap",new Color(.20f,.52f,.455f,1));
+            }
             Log.Out("[RedMile] wardrobe ready: "+gear.Count+" roles / "+textures.Count+" maps / "+shader.name+" / UHD="+ultra+" HD="+hd+" / far models="+reduced.Count);
         }
         public void Dispose() {
             foreach(var o in owned)if(o)Obj.Destroy(o);
-            owned.Clear();paints.Clear();textures.Clear();gear.Clear();reduced.Clear();
+            owned.Clear();paints.Clear();textures.Clear();gear.Clear();reduced.Clear();radio=null;
         }
     }
     // One controller on each nearby Red Mile actor. All meshes and materials are shared.
@@ -264,6 +309,14 @@ namespace RedMile {
         KitBank.Skin near,far;
         Material[] nearColors,farColors;
         bool reduced;
+        int colors=-1;
+        internal void Colors(KitBank bank){
+            int side=Team.Side(unit);
+            if(side==colors)return;
+            colors=side;nearColors=near.Coats(bank,side);
+            if(far!=null)farColors=far.Coats(bank,side);
+            fitted.sharedMaterials=reduced?farColors:nearColors;
+        }
         Transform chest,spine;
         bool initialized,shown,full;
         float nextRefresh;
@@ -298,10 +351,8 @@ namespace RedMile {
             fitted.sharedMesh=data.Mesh;fitted.bones=anchor;
             fitted.rootBone=src[5];
             fitted.localBounds=new Bounds(Vector3.zero,new Vector3(2.95f,3.10f,2.95f));
-            near=data;nearColors=data.Coats(bank);
-            far=bank.Distance(role);
-            if(far!=null)farColors=far.Coats(bank);
-            fitted.sharedMaterials=nearColors;
+            near=data;far=bank.Distance(role);
+            Colors(bank);
             fitted.quality=SkinQuality.Bone2;
             fitted.receiveShadows=true;
             fitted.shadowCastingMode=UnityEngine.Rendering.ShadowCastingMode.On;
@@ -346,7 +397,7 @@ namespace RedMile {
         }
         public bool Visible(){
             if(!unit || unit.emodel==null)return false;
-            if(unit.emodel.visible)return true;
+            if(unit.AttachedToEntity is EntityRedMileTruck || unit.emodel.visible)return true;
             foreach(var r in originals)if(r && r.enabled && r.gameObject.activeInHierarchy)return true;
             return false;
         }
@@ -424,7 +475,7 @@ namespace RedMile {
             next=t+.33f;within.Clear();Pennants.Refresh(w,user,bank);
             foreach(var ent in w.Entities.list){
                 var e=ent as EntityAlive;
-                if(!e || e.EntityClass==null || Fighter.Classify(e.EntityClass.entityClassName)==Role.None)continue;
+                if(!e || e.EntityClass==null || !bank.CanDress(e.EntityClass.entityClassName))continue;
                 float sq=(e.position-user.position).sqrMagnitude;
                 if(sq>126*126 || e.IsDead() || e.IsMarkedForUnload())continue;
                 RoadWear c;
@@ -437,7 +488,7 @@ namespace RedMile {
                     if(!logged){Log.Out("[RedMile] character rig attached: "+e.EntityClass.entityClassName);logged=true;}
                 }
                 within.Add(e.entityId);
-                c.Detail(sq,threshold);
+                c.Colors(bank);c.Detail(sq,threshold);
                 c.Show(sq<120*120 && c.Visible());
             }
             gone.Clear();

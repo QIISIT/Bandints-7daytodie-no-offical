@@ -17,6 +17,10 @@ for f in Path('tmp').glob('*.zip'):
         if name.endswith('/ModInfo.xml'):
             assert x.find('Name').get('value')=='3-RedMileRules'
             continue
+        if name.endswith('/WorldGeneration.xml'):
+            size={'off':0,'custom':4}.get(f.stem.replace('-only',''),-1)
+            assert x.tag=='RedMileWorld' and int(x.get('sites'))==size
+            continue
         td=tables[Path(name).stem]
         for op in x:
             dst=td.xpath(op.get('xpath'));assert len(dst)>0,(name,op.get('xpath'))
@@ -31,6 +35,9 @@ for f in Path('tmp').glob('*.zip'):
   for name,v in [('RMForts',mode),('RMFortSpacing',spacing),('RMFortDays',days),('RMAmbushChance',chance),('RMAmbushLevel',level),('RMSkill',skill)]:
     vals=tables['entityclasses'].xpath('//entity_class/property[@name="%s"]/@value'%name)
     assert len(vals)>0 and all(int(q)==v for q in vals),(name,v,vals)
+  values=[0,90,100,0,15,0,1,6] if f.stem.startswith("custom") else [1, 12, 6, 1, 70, 1, 1, 0]
+  for key,value in zip(['RMPatrols', 'RMPatrolMinutes', 'RMPatrolLevel', 'RMTrucks', 'RMDropChance', 'RMBaseWars', 'RMBaseMoon', 'RMMoonMax'],values):
+    assert tables['entityclasses'].xpath('//entity_class[@name="rmRunner"]/property[@name="%s"]/@value'%key)==[str(value)]
   assert int(r.xpath('//buff[@name="rmQuiet"]/duration/@value')[0])==mins*60
   sp=tables['spawning']
   assert len(sp.xpath('//spawn[starts-with(@entitygroup,"rmMile")]'))==(8 if rate else 0)

@@ -30,4 +30,31 @@
       </onscreen_settings>
     </nav_object_class>
   </append>
+  <append xpath="/nav_object_classes">
+    <nav_object_class name="rmRadaSignal">
+      <map_settings>
+        <property name="sprite_name" value="ui_game_symbol_talk" />
+        <property name="min_distance" value="0" />
+        <property name="max_distance" value="-1" />
+        <property name="color" value="74,226,222,255" />
+      </map_settings>
+      <compass_settings>
+        <property name="sprite_name" value="ui_game_symbol_talk" />
+        <property name="min_distance" value="0" />
+        <property name="max_distance" value="-1" />
+        <property name="max_scale_distance" value="1024" />
+        <property name="icon_clamped" value="false" />
+        <property name="color" value="74,226,222,255" />
+      </compass_settings>
+      <onscreen_settings>
+        <property name="sprite_name" value="ui_game_symbol_talk" />
+        <property name="min_distance" value="2" />
+        <property name="max_distance" value="28" />
+        <property name="sprite_size" value="24" />
+        <property name="offset" value="0,1.85,0" />
+        <property name="text_type" value="Distance" />
+        <property name="color" value="74,226,222,240" />
+      </onscreen_settings>
+    </nav_object_class>
+  </append>
 </configs>

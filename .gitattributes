@@ -1,4 +1,10 @@
 * text=auto eol=lf
 *.png binary
-*.csv -text
+*.csv -text whitespace=cr-at-eol
+*.wav binary
 *.rmf text eol=lf
+*.webp binary
+*.tts binary
+*.ins binary
+*.nim binary
+*.ass text eol=lf

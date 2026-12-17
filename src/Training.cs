@@ -105,7 +105,7 @@ namespace RedMile {
                 int grade=Tier(target);
                 if(grade>0 && power<2000)power=Math.Max(1,Mathf.RoundToInt(power*(1f-.028f*grade)));
             }
-            if(!(target is EntityZombie) && !(target is EntityPlayer))return;
+            if(!(target is EntityZombie) && !(target is EntityPlayer) && !Team.Soldier(target))return;
             if(Fighter.Classify(from.EntityClass.entityClassName)==Role.None || from.Buffs==null)return;
             var item=src.AttackingItem;
             Line line=item==null || item.IsEmpty() || item.ItemClass==null?Line.None:TypeOf(item.ItemClass.GetItemName());
@@ -113,12 +113,15 @@ namespace RedMile {
             if(line==Line.None)return;
             attempt=new Attempt {Who=from,Track=line,Hp=target.Health};
         }
-        static void BodyBefore(EntityAlive __instance,DamageSource __0,ref int __1,out Attempt __state){
-            __state=default(Attempt);if(__instance is EntityPlayer)return;
-            try {Begin(__instance,__0,ref __1,out __state);} catch(Exception ex){Warn(ex);}
+        static bool BodyBefore(EntityAlive __instance,DamageSource __0,ref int __1,out Attempt __state){
+            __state=default(Attempt);if(__instance is EntityPlayer)return true;
+            try {if(Team.Shield(__instance,__0))return false;Begin(__instance,__0,ref __1,out __state);} catch(Exception ex){Warn(ex);}
+            return true;
         }
-        static void PlayerBefore(EntityPlayer __instance,DamageSource __0,ref int __1,out Attempt __state) {
-            __state=default(Attempt);try{Begin(__instance,__0,ref __1,out __state);}catch(Exception ex){Warn(ex);}
+        static bool PlayerBefore(EntityPlayer __instance,DamageSource __0,ref int __1,out Attempt __state) {
+            __state=default(Attempt);
+            try{if(Team.Shield(__instance,__0))return false;Begin(__instance,__0,ref __1,out __state);}catch(Exception ex){Warn(ex);}
+            return true;
         }
         static void After(EntityAlive __instance,int __result,Attempt __state) {
             var e=__state.Who;

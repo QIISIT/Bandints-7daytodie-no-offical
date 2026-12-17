@@ -159,4 +159,183 @@
       </effect_group>
     </item>
   </append>
+  <append xpath="/items">
+    <item name="rmPledgeMile">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmPledgeMile" />
+      <property name="DescriptionKey" value="rmPledgeMileDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmPledgeMile" />
+        <property name="PromptDescription" value="rmPledgeMileDesc" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="!HasBuff" buff="rmPactMile,rmPactBreakers,rmPactLock,rmJoinMile,rmJoinBreakers,rmResign" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmJoinMile" />
+      </effect_group>
+    </item>
+    <item name="rmPledgeBreakers">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmPledgeBreakers" />
+      <property name="DescriptionKey" value="rmPledgeBreakersDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmPledgeBreakers" />
+        <property name="PromptDescription" value="rmPledgeBreakersDesc" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="!HasBuff" buff="rmPactMile,rmPactBreakers,rmPactLock,rmJoinMile,rmJoinBreakers,rmResign" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmJoinBreakers" />
+      </effect_group>
+    </item>
+    <item name="rmRelease">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmRelease" />
+      <property name="DescriptionKey" value="rmReleaseDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmRelease" />
+        <property name="PromptDescription" value="rmReleaseDesc" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="!HasBuff" buff="rmPactLock,rmJoinMile,rmJoinBreakers,rmResign" />
+        <requirement name="HasBuff" buff="rmPactMile,rmPactBreakers" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmResign" />
+      </effect_group>
+    </item>
+    <item name="rmFollow">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmFollow" />
+      <property name="DescriptionKey" value="rmFollowDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmFollow" />
+        <property name="PromptDescription" value="rmFollowDesc" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="!HasBuff" buff="rmWingCall,rmWingHold,rmWingStop,rmWingRest" />
+        <requirement name="HasBuff" buff="rmPactMile,rmPactBreakers" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmWingCall" />
+      </effect_group>
+    </item>
+    <item name="rmHold">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmHold" />
+      <property name="DescriptionKey" value="rmHoldDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmHold" />
+        <property name="PromptDescription" value="rmHoldDesc" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="!HasBuff" buff="rmWingCall,rmWingHold,rmWingStop,rmWingRest" />
+        <requirement name="HasBuff" buff="rmPactMile,rmPactBreakers" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmWingHold" />
+      </effect_group>
+    </item>
+    <item name="rmDismiss">
+      <property name="Extends" value="blankNoteMaster" />
+      <property name="CreativeMode" value="Player" />
+      <property name="CustomIcon" value="rmDismiss" />
+      <property name="DescriptionKey" value="rmDismissDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="SellableToTrader" value="false" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="5" />
+      <property name="Group" value="Basics,Special Items" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="Class" value="Eat" />
+        <property name="Delay" value="1.0" />
+        <property name="Sound_start" value="read_mod" />
+        <property name="Sound_in_head" value="true" />
+        <property name="PromptTitle" value="rmDismiss" />
+        <property name="PromptDescription" value="rmDismissDesc" />
+        <requirement name="!IsAttachedToEntity" />
+        <requirement name="!HasBuff" buff="rmWingCall,rmWingHold,rmWingStop,rmWingRest" />
+        <requirement name="HasBuff" buff="rmPactMile,rmPactBreakers" />
+      </property>
+      <effect_group tiered="false">
+        <triggered_effect trigger="onSelfPrimaryActionEnd" action="AddBuff" buff="rmWingStop" />
+      </effect_group>
+    </item>
+  </append>
+  <append xpath="/items">
+    <item name="rmLetter">
+      <property name="Extends" value="questMaster" />
+      <property name="CreativeMode" value="None" />
+      <property name="CustomIcon" value="rmLetter" />
+      <property name="DescriptionKey" value="rmLetterDesc" />
+      <property name="NoScrapping" value="true" />
+      <property name="EconomicValue" value="0" />
+      <property name="Stacknumber" value="1" />
+      <property name="SoundPickup" value="map_grab" />
+      <property name="SoundPlace" value="map_place" />
+      <property class="Action0">
+        <property name="QuestGiven" value="rmRepeat" />
+        <requirement name="CVarCompare" cvar="rmRadaStage" operation="LT" value="3" />
+      </property>
+    </item>
+  </append>
 </configs>

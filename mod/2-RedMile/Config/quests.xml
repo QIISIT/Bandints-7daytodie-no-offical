@@ -30,4 +30,30 @@
       <reward type="Exp" value="1200" />
     </quest>
   </append>
+  <append xpath="/quests">
+    <quest id="rmRepeat">
+      <property name="name_key" value="rmRepeat" />
+      <property name="subtitle_key" value="rmRepeatSub" />
+      <property name="description_key" value="rmRepeatDesc" />
+      <property name="offer_key" value="rmRepeatOffer" />
+      <property name="icon" value="ui_game_symbol_talk" />
+      <property name="category_key" value="quest" />
+      <property name="repeatable" value="false" />
+      <property name="shareable" value="false" />
+      <property name="add_to_tier_complete" value="false" />
+      <property name="allow_remove" value="true" />
+      <action type="SetCVar">
+        <property name="cvar" value="rmRadaRead" />
+        <property name="value" value="1" />
+      </action>
+      <objective type="BuffSDX, SCore">
+        <property name="phase" value="1" />
+        <property name="buff" value="rmRadaFree" />
+      </objective>
+      <objective type="BuffSDX, SCore">
+        <property name="phase" value="2" />
+        <property name="buff" value="rmRadaSafe" />
+      </objective>
+    </quest>
+  </append>
 </configs>

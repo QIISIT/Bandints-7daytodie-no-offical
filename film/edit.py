@@ -1,75 +1,68 @@
-"""Cut list. Markers, camera animation, the rack focus and impulse response
-are all ordinary Blender data in the saved scene."""
-def aimRig(label,first,last,fstop,track,impacts=(),hand=.004):
-    global primary
-    start,end,mm,roll=track(first,0)
-    lens=cam3(cameras,label,start,end,mm,fstop)
-    marker=sc.timeline_markers.new(label,frame=first);marker.camera=lens
-    for f in range(first-1,last+2):
+"""All positions are local to their stage. Focus targets can differ from the
+point of aim, for example when the eye goes from a red lamp to the glass.
+"""
+def camera_path(stage,first,last,label,a,b1,q,r,mm,fstop,roll=(0,0),focus=None,breath=.002,weight=.43,hit=(),arc=(0,0,0),near=.022):
+    lens=cam3(cameras,label,stage+V(a),stage+V(q),mm,fstop)
+    lens.data.clip_start=near
+    lens.data.dof.aperture_blades=9
+    lens.data.dof.aperture_ratio=1.12
+    m=sc.timeline_markers.new(label,frame=first);m.camera=lens
+    for f in range(first-2,last+3):
         t=sat((f-first)/(last-first))
-        p,q,mm,roll=track(f,t)
-        i=sum([math.exp(-.308*(f-k))*sin(1.391+.921*(f-k)) for k in impacts if 0<=f-k<=16])
-        p=V(p)+V((sin(.201*f)+.31*sin(.078*f),sin(.163*f),cos(.134*f)+.47*cos(.319*f)))*hand
-        q=V(q)+V((.621*cos(.068*f)+.243*sin(.315*f),sin(.12*f),.67*sin(.094*f)+.15*sin(.53*f)))*hand
-        q+=V((-.011*i,-.034*i,.048*i))
-        p+=V((.011*i,-.024*i,-.001*i))
-        pose(lens,p,(q-p).to_track_quat('-Z','Y').to_matrix()@rot(roll+.73*hand*sin(f*.056)-.016*i),f)
-        lens.data.lens=mm;kv(lens.data,'lens',f)
-        lens.data.dof.focus_distance=(p-q).length;kv(lens.data.dof,'focus_distance',f)
-    if first==1:primary=lens
+        s=mix(t,ease(0,1,t),weight)
+        impulse=sum(math.exp(-.292*(f-k))*cos(1.2*(f-k)) for k in hit if 0<=f-k<18)
+        p=V(a).lerp(V(b1),s)+V(arc)*sin(pi*t)
+        p+=breath*V((sin(.152*f)+.34*sin(.051*f),cos(.133*f),.51*cos(.122*f)+.17*sin(.34*f)-impulse))
+        aimpt=V(q).lerp(V(r),s)
+        aimpt+=breath*V((.67*cos(.078*f)+.114*sin(.25*f),.227*cos(.199*f),sin(.091*f)+.24*cos(.281*f)+1.48*impulse))
+        fk=V(focus(t)) if focus else aimpt
+        axis=(aimpt-p).normalized()
+        roll_angle=mix(roll[0],roll[1],s)+.19*breath*cos(.15*f)-.007*impulse
+        pose(lens,stage+p,axis.to_track_quat('-Z','Y').to_matrix()@rot(roll_angle),f)
+        lens.data.dof.focus_distance=max(.012,axis.dot(fk-p))
+        kv(lens.data.dof,'focus_distance',f)
     return lens
-def track(a,d,b,e,lo,hi,orig=(0,0,0),r0=0,r1=0,weight=.29):
-    def evalTrack(k,t):
-        u=mix(t,ease(0,1,t),weight)
-        return V(orig)+V(a).lerp(V(d),u),V(orig)+V(b).lerp(V(e),u),mix(lo,hi,u),mix(r0,r1,u)
-    return evalTrack
-def runwith(f,t):
-    y=-12.844-(f-255)*1.581/15.48
-    x=-.488-.36*t+.19*sin(t*5)
-    u=ease(.13,1,t)
-    h=sin((f-250)*tau/7.74)
-    return (x+1.37-1.301*t,y-4.67+2.19*t,-1.368+.876*u+.039*h),(x,y-.211,-1.154+.364*u+.013*h),36+6*t,.043*sin(t*4.651)-.019
-def squad(f,t):
-    w=ease(.53,.992,t)
-    return (.256+1.421*t,-14.615-.144*sin(pi*t),-.97+.273*t),(1.94+.517*w,-12.34+.485*w,-.869+.185*w),45+6*t,-.035+.066*t
-def chest(f,t):
-    u=mix(t,ease(.133,.764,t),.74)
-    return strong+V((1.337-1.196*u,-2.664+.863*u,1.068+1.32*u)),strong+V((.024-.114*t,-.218+.231*u,.427+.047*u)),54-2*u,-.025+.063*t
-aimRig('I   /   Касса №7',1,96,6,track((-3.61,-31.3,-1.17),(-.41,-21.94,.727),(.39,-6.44,2.25),(.03,-7.24,2.186),28,28.8,r0=-.047,r1=.003,weight=.145),hand=.018)
-aimRig('II   /   88.7',97,168,4.1,track((-.831,-2.31,2.861),(.084,-.908,1.781),(.064,.113,.293),(.016,.413,.465),55,62,radio,-.033,.031,.57),hand=.0019)
-aimRig('III   /   Силуэт',169,256,3.6,track((3.317,-7.971,5.438),(3.952,-7.714,5.584),(5.085,-6.424,5.417),(4.917,-6.627,5.533),47.4,52.6,r0=-.028,r1=.033,weight=.397),shots['Sentry'],.0032)
-aimRig('IV   /   Бросок',257,336,3.4,runwith,hand=.023)
-aimRig('V   /   Вторая линия',337,408,3.7,squad,shots['Lookout']+shots['Breacher'],.009)
-aimRig('VI   /   Доля',409,486,4.2,chest,hand=.004)
-aimRig('VII   /   Кассир',487,605,3.5,track((-.734,-13.364,.918),(.34,-10.074,1.545),(.018,-8.029,1.171),(-.068,-8.341,1.47),49,49.5,r0=.016,r1=-.025,weight=.586),shots['Cashier'],.005)
-aimRig('VIII   /   Красная миля',606,720,5.8,track((-.37,-8.066,-.052),(.182,-9.74,.064),(-.055,-.14,-.02),(.04,-.14,-.027),41,44,titles,.012,-.009,.669),hand=.00086)
-sc.camera=primary;sc.frame_set(1)
-sc.render.use_motion_blur=True
-sc.render.motion_blur_shutter=.341
-sc.render.resolution_y=int(os.getenv('HEIGHT','1080'));sc.render.resolution_x=sc.render.resolution_y*16//9
+
+if 'A' in island:
+    camera_path(gates,1,60,'01   /   Гроза',(-6.406,-18.28,5.32),(1.315,-15.964,2.354),(-.739,-9.38,3.437),(.107,-9.7,2.762),32,3.5,(-.049,.013),breath=.009,weight=.151,arc=(.21,-.23,.12))
+if 'B' in island:
+    camera_path(booth,61,120,'02   /   За стеной',(.674,-2.163,1.591),(-.324,-1.433,1.536),(-.038,-.141,1.401),(-.033,-.156,1.418),45,3.87,(-.017,.018),breath=.0039,weight=.527,hit=(86,))
+    camera_path(booth,121,165,'03   /   Передача',(-.336,-.906,1.304),(-.164,-.681,1.458),(-.183,-.543,1.114),(-.158,-.544,1.108),46,6.9,(-.055,.009),breath=.00085,weight=.48,hit=(143,))
+    camera_path(booth,166,255,'04   /   Это Рада',(-.618,-.818,1.489),(-.124,-.756,1.598),(-.004,-.229,1.54),(-.021,-.304,1.592),62,4.8,(.017,-.031),breath=.00183,weight=.265,arc=(-.071,-.042,.023),focus=lambda t:V((-.027,-.287,1.615)).lerp(V((-.021,-.323,1.605)),t))
+    camera_path(booth,376,405,'07   /   Щелчок',(-.056,-.689,1.626),(.143,-.561,1.623),(-.01,-.269,1.602),(.043,-.218,1.615),61,6.8,(-.018,.017),breath=.00132,hit=(377,),focus=lambda t:V((-.023,-.294,1.614)).lerp(V((.01,-.237,1.636)),ease(.04,.42,t)))
+if 'C' in island:
+    camera_path(control,256,300,'05   /   Запись',(.481,-.159,1.342),(.213,-.24,1.207),(.098,-.529,1.25),(.104,-.521,1.156),36,5.1,(.048,-.016),breath=.00065,weight=.316,focus=lambda t:(.091,-.517,1.183),near=.124)
+    camera_path(control,301,375,'06   /   Кассир',(-.846,-1.543,1.443),(-.113,-.986,1.672),(-.067,-.224,1.521),(.011,-.241,1.59),53,3.91,(.012,-.031),breath=.00248,weight=.484,focus=lambda t:V((-.186,-.688,1.491)).lerp(V((-.021,-.272,1.618)),ease(.033,.28,t)))
+    camera_path(control,406,450,'08   /   Повтор',(.171,-.245,1.236),(.016,-.245,1.19),(-.017,-.531,1.128),(-.04,-.524,1.129),32,6.6,(-.058,-.006),breath=.00091,weight=.48,hit=(427,),near=.103)
+    camera_path(control,451,480,'09   /   Перемотка',(-.247,-.307,1.427),(-.034,-.308,1.358),(-.076,-.525,1.333),(-.052,-.501,1.324),34,4.1,(.031,-.069),breath=.00122,weight=.25,hit=(456,),near=.053)
+if 'D' in island:
+    camera_path(hatch,481,540,'10   /   Под дверью',(-.153,-.477,.14),(-.017,-.359,.324),(.002,.009,.045),(-.003,-.149,.002),45,5.28,(.02,-.035),breath=.00076,weight=.372,focus=lambda t:(0,.046-.201*ease(.022,.74,t),.01))
+    camera_path(shelter,541,648,'11   /   Письмо',(-.024,-.148,.488),(.003,-.081,.41),(-.026,.001,.004),(.0,-.002,.004),53,10.2,(-.066,-.013),breath=.00047,weight=.55)
+    camera_path(logo,649,720,'12   /   Красная миля',(-.766,-5.76,.279),(.188,-6.38,.011),(-.061,-.076,.046),(.008,-.076,-.002),41,7.16,(.021,-.003),breath=.0011,weight=.49)
+sc.frame_set(1)
+sc.camera=min(sc.timeline_markers,key=lambda m:m.frame).camera
+sc.render.resolution_y=int(os.getenv('HEIGHT','1080'))
+sc.render.resolution_x=sc.render.resolution_y*16//9
 sc.render.image_settings.color_depth='8'
 sc.render.use_stamp=False
 sc.render.use_overwrite=False
 sc.render.use_placeholder=False
-sc.cycles.samples=int(os.getenv('SAMPLES','20'))
-sc.render.filepath='//Frames/'
+sc.cycles.samples=int(os.getenv('SAMPLES','40'))
+sc.render.filepath='//RedMile-Frames/'
 if os.getenv('SAVE_FILM'):
-    sc.frame_set(522)
-    for area in b.context.screen.areas:
-        if area.type=='VIEW_3D':
-            spc=area.spaces.active
-            spc.region_3d.view_perspective='CAMERA'
-            spc.region_3d.view_camera_zoom=8
-            spc.overlay.show_overlays=False;spc.shading.color_type='MATERIAL'
-    b.ops.file.pack_all();b.ops.wm.save_as_mainfile(filepath=str(art/'RedMile-Intro.blend'),compress=True)
-    sc.frame_set(1)
+    load_module('pack_local')
 if os.getenv('MOVIE'):
-    sc.render.filepath=str(film/'frames')+'/'
-    sc.frame_start=int(os.getenv('BEGIN','1'));sc.frame_end=int(os.getenv('END','720'))
+    sc.render.filepath=str(Path(os.getenv('FRAME_DIR',str(film/'frames'))).resolve())+'/'
+    sc.frame_start=int(os.getenv('BEGIN','1'))
+    sc.frame_end=int(os.getenv('END','720'))
+    if not 1 <= sc.frame_start <= sc.frame_end <= 720:
+        raise ValueError('Expected 1 <= BEGIN <= END <= 720.')
     sc.frame_set(sc.frame_start)
     b.ops.render.render(animation=True)
 else:
-    for f in map(int,os.getenv('DAILIES','4 81 104 142 165 182 227 246 258 281 309 331 341 369 403 417 442 479 499 533 557 583 605 607 690').split()):
+    out=film/'dailies';out.mkdir(exist_ok=True)
+    for f in map(int,os.getenv('DAILIES','9 52 83 139 193 266 332 388 431 465 507 612 681').split()):
         sc.frame_set(f)
         print('SHOT',f,sc.camera.name,flush=True)
-        daily('Cut%03d'%f,sc.camera,880,495,9)
+        sc.render.filepath=str(out/('Cut%03d.png'%f))
+        b.ops.render.render(write_still=True)

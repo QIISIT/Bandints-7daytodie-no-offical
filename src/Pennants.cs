@@ -67,6 +67,33 @@ namespace RedMile {
             obj.AddComponent<MeshFilter>().sharedMesh=mesh;
             var r=obj.AddComponent<MeshRenderer>();r.sharedMaterial=mat;r.receiveShadows=true;
         }
+        // Remote clients have no access to the host's garrison file. Only take
+        // colours from a nearby sentry with a garrison ID, never from passing raiders.
+        static int Owner(World w,Vector3i p){
+            var origin=p.ToVector3();
+            if(!w.IsRemote()){
+                var post=Outposts.Nearest(origin,18,false);
+                return post==null?-1:post.Side;
+            }
+            int side=-1;
+            float best=30*30;
+            foreach(var ent in w.Entities.list){
+                var guard=ent as EntityAlive;
+                if(!guard || guard.Buffs==null || guard.IsDead() || (guard.position-origin).sqrMagnitude>=best ||
+                   guard.GetCVar("rmGarrison")<1 || !Team.Soldier(guard))continue;
+                best=(guard.position-origin).sqrMagnitude;
+                side=Team.Side(guard);
+            }
+            return side;
+        }
+        static void Colours(GameObject obj,Material flag){
+            for(int i=0;i<obj.transform.childCount;i++){
+                var child=obj.transform.GetChild(i);
+                if(child.name!="Flag")continue;
+                var renderer=child.GetComponent<MeshRenderer>();
+                if(renderer && renderer.sharedMaterial!=flag)renderer.sharedMaterial=flag;
+            }
+        }
         public static void Follow(){if(stage)stage.transform.position=-Origin.position;}
         public static void Refresh(World w,EntityPlayer user,KitBank bank) {
             lock(locations) {
@@ -76,7 +103,14 @@ namespace RedMile {
                 foreach(var p in visible.Keys)if(!list.Contains(p) || (p.ToVector3()-user.position).sqrMagnitude>120*120)drop.Add(p);
                 foreach(var p in drop){Obj.Destroy(visible[p]);visible.Remove(p);}
                 foreach(var p in list){
-                    if(visible.ContainsKey(p) || (p.ToVector3()-user.position).sqrMagnitude>115*115)continue;
+                    if((p.ToVector3()-user.position).sqrMagnitude>115*115)continue;
+                    int owner=Owner(w,p);
+                    var flag=bank.Paint(owner==1?"Breaker":"Badge");
+                    GameObject old;
+                    if(visible.TryGetValue(p,out old) && old){
+                        if(owner>=0)Colours(old,flag);
+                        continue;
+                    }
                     var actual=w.GetBlock(p).Block;
                     if(!(actual is BlockRedMileSign))continue;
                     if(!sheet)sheet=Cloth();
@@ -84,14 +118,18 @@ namespace RedMile {
                     Follow();
                     var obj=new GameObject("Red Mile pennant "+p);
                     obj.transform.SetParent(stage.transform,false);
-                    obj.transform.localPosition=p.ToVector3()+new Vector3(.5f,0,0);
+                    int turn=w.GetBlock(p).rotation&3;
+                    var pi=GameManager.Instance.GetDynamicPrefabDecorator()?.GetPrefabAtPosition(p.ToVector3());
+                    if(pi!=null && pi.prefab!=null && pi.prefab.PrefabName.StartsWith("rm_station_",StringComparison.Ordinal))turn=pi.rotation&3;
+                    obj.transform.localRotation=Quaternion.Euler(0,-90*turn,0);
+                    obj.transform.localPosition=p.ToVector3()+new Vector3(.5f,0,.5f)+obj.transform.localRotation*new Vector3(0,0,-.5f);
                     string id=actual.GetBlockName();
                     int style=id=="rmGate0"?0:id=="rmGate1"?1:id=="rmGate2"?2:-1;
                     if(style>=0){
                         if(!boards[style])boards[style]=Panel(style);
                         Dress(obj,"Route",boards[style],bank.Paint("Signs"),0,1);
-                        foreach(int side in new[]{-1,1})Dress(obj,"Flag",sheet,bank.Paint("Badge"),side*2.04f,.77f);
-                    }else Dress(obj,"Flag",sheet,bank.Paint("Badge"),0,1);
+                        foreach(int side in new[]{-1,1})Dress(obj,"Flag",sheet,flag,side*2.04f,.77f);
+                    }else Dress(obj,"Flag",sheet,flag,0,1);
                     visible[p]=obj;
                 }
             }

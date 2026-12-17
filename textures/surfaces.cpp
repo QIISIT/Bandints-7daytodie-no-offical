@@ -150,7 +150,8 @@ float stitch(float along,float offset,float length,float width,float skew=0) {
 static const float bolts[][2]={{.089f,.155f},{.911f,.155f},{.24f,.076f},{.76f,.076f},{.117f,.80f},{.883f,.80f},{.32f,.92f},{.68f,.92f}};
 struct Enamel {
     Scars nicks;
-    Enamel():nicks(3072,3072,1800,471){ }
+    bool blue;
+    explicit Enamel(bool blue=false):nicks(3072,3072,1800,471),blue(blue){ }
     Texel operator()(float x,float y)const{
         Randoms q(x,y);
         float scuff=nicks.map(x+.00068f*q.fine,y+.0008f*q.medium);
@@ -179,7 +180,8 @@ struct Enamel {
         float area=smooth(.18f,.47f,q.crust+.28f*q.medium-.16f*q.sun);
         float wornPaint=smooth(.45f,.51f,g+.32f*q.crust+.21f*q.sun+.21f*sc);
         C red=mix(C(75,23,19),C(149,48,37),sat(.63f+.52f*q.sun+.44f*q.dust+.19f*q.fine));
-        C top=mix(red,C(218,190,151),(max(stripe,accent))*(1-.92f*wornPaint));
+        if(blue)red=mix(C(11,36,57),C(41,132,156),sat(.63f+.52f*q.sun+.44f*q.dust+.19f*q.fine));
+        C top=mix(red,blue?C(196,222,213):C(218,190,151),(max(stripe,accent))*(1-.92f*wornPaint));
         C oxide=mix(C(60,33,25),C(180,90,36),sat(.37f+q.crust+q.sun*.57f+q.fine*.4f));
         C base=mix(C(57,56,55),C(187,180,165),sat(.51f+g*.8f+q.fine));
         float rusted=sat(area*.95f+rust*.35f+.28f*edgeLoss+.19f*q.dust);
@@ -260,7 +262,7 @@ struct Fabric {
     int palette;
     static constexpr int count=3;
     Texel operator()(float x,float y)const {
-        const bool scarf=palette==3;
+        const bool scarf=palette>=3;
         Randoms q(x,y);
         float u=x+.004f*q.dust+.00068f*q.fine;
         float v=y+.006f*q.sun+.00054f*q.fine;
@@ -282,7 +284,8 @@ struct Fabric {
         C shirt;
         if(scarf) {
             shirt=mix(C(79,24,21),C(147,48,31),sat(.5f+q.dust+.41f*q.medium));
-            shirt=mix(shirt,C(229,197,154),print*(1-.68f*fade)*.84f);
+            if(palette==4)shirt=mix(C(10,42,62),C(37,144,176),sat(.5f+q.dust+.41f*q.medium));
+            shirt=mix(shirt,palette==4?C(203,218,196):C(229,197,154),print*(1-.68f*fade)*.84f);
         }else {
             static const C palettes[3][5]={
                 {{85,79,56},{50,49,41},{121,104,73},{41,39,38},{100,91,63}},
@@ -310,7 +313,18 @@ struct Fabric {
 };
 struct Insignia {
     Mask skull{1800,2880},stripes{1800,2880};
-    Insignia(){
+    bool blue;
+    explicit Insignia(bool variant=false):blue(variant){
+        if(blue){
+            // A snapped guardrail over two chevrons, embroidered in undyed thread.
+            skull.poly({.13f,.205f,.48f,.205f,.398f,.325f,.493f,.319f,.328f,.493f,.13f,.493f});
+            skull.poly({.87f,.205f,.64f,.205f,.506f,.365f,.615f,.357f,.516f,.493f,.87f,.493f});
+            cairo_set_operator(skull.g,CAIRO_OPERATOR_CLEAR);
+            for(float x:{.213f,.788f})for(float y:{.261f,.431f})skull.dot(x,y,.023f);
+            skull.fresh();
+            for(float v:{.564f,.711f})stripes.poly({.19f,v,.5f,v+.096f,.81f,v,.81f,v+.079f,.5f,v+.18f,.19f,v+.079f});
+            stripes.fresh();return;
+        }
         skull.poly({.153f,.223f,.316f,.143f,.684f,.143f,.847f,.223f,.831f,.370f,.675f,.421f,.671f,.553f,.329f,.553f,.325f,.421f,.169f,.370f});
         cairo_set_operator(skull.g,CAIRO_OPERATOR_CLEAR);
         skull.poly({.23f,.245f,.456f,.322f,.409f,.334f,.282f,.320f,.242f,.305f});
@@ -351,8 +365,9 @@ struct Insignia {
         float eyelet=smooth(.096f,.050f,oxid);
         float ink=max(decal,hash)*(1-wear*.92f);
         C red=mix(C(70,14,12),C(126,31,15),sat(.57f+.55f*q.sun+q.dust));
-        C c=mix(red,mix(C(229,205,167),C(235,158,38),hash),ink);
-        c=mix(c,C(194,106,61),seam);
+        if(blue)red=mix(C(9,42,71),C(23,122,157),sat(.57f+.55f*q.sun+q.dust));
+        C c=mix(red,blue?mix(C(229,235,212),C(103,215,220),hash):mix(C(229,205,167),C(235,158,38),hash),ink);
+        c=mix(c,blue?C(166,207,206):C(194,106,61),seam);
         c=mix(c,C(182,146,97),sat(holes*.24f+corner*.14f+crack*.11f));
         c=c*(1.f+.23f*embroidery+.108f*stitchline+.08f*warp+.1f*q.medium-.51f*groove-.49f*eyelet+.17f*q.dust);
         c=mix(c,C(34,26,23)*(1+.42f*thread+.24f*warp+.21f*q.fine)+12*q.medium,ridge);
@@ -473,12 +488,16 @@ template<typename Surface> void render(const Surface& shader,string name,string 
 }
 int main(int argc,char**argv){
     fs::path hq=argc>1?argv[1]:"Materials", game=argc>2?argv[2]:"Runtime";
+    render(Enamel(true),"Patina","Mile",2048,2048,7.5f,hq,game);
+    render(Insignia(true),"Breaker","Breaker",1024,1640,7.1f,hq,game);
+    auto flowers=Flowers();
+    render(Fabric{flowers,4},"Icewrap","Kerchief",2048,2048,5.7f,hq,game);
+    if(argc>3 && string(argv[3])=="--crew-only")return 0;
     render(Enamel(),"Mile","Mile",2048,2048,7.5f,hq,game);
     render(Insignia(),"Badge","Badge",1024,1640,7.1f,hq,game);
     auto splinter=Splinters();
     int i=0;
     for(string name:{"Pine","Dune","Cinder"}) render(Fabric{splinter,i++},name,"Pine",2048,2048,6.f,hq,game);
-    auto flowers=Flowers();
     render(Fabric{flowers,3},"Kerchief","Kerchief",2048,2048,5.7f,hq,game);
     render(Harness(),"Leather","Leather",2048,1024,7.f,hq,game);
     render(Tokens(),"Brass","Brass",1024,1024,7.f,hq,game);

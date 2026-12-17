@@ -38,7 +38,7 @@ try{
  await cmd('Runtime.enable');await cmd('Page.enable');
  await cmd('Page.navigate',{url:pathToFileURL(path.resolve('START.html')).href});
  for(let i=0;i<80;i++){if(await evaluate("document.readyState==='complete'&&!!document.querySelector('#skillOut')"))break;await interval(60)}
- for (const [width,height,anchor] of [[2560,1440,'quality'],[3840,2160,'forts'],[320,730,'quality'],[1260,795,'top'],[1280,790,'tune'],[1100,790,'forts'],[390,850,'top'],[360,780,'tune'],[320,724,'radio']]){
+ for (const [width,height,anchor] of [[2560,1440,'quality'],[3840,2160,'forts'],[320,730,'quality'],[1260,795,'top'],[1280,790,'tune'],[1100,790,'forts'],[390,850,'top'],[360,780,'tune'],[320,724,'radio'],[360,820,'admin'],[1440,930,'admin'],[1440,940,'radio'],[360,800,'crew'],[1400,910,'crew']]){
     await cmd('Emulation.setDeviceMetricsOverride',{width,height,deviceScaleFactor:1,mobile:width<600});
     await evaluate('document.getElementById("'+anchor+'").scrollIntoView({block:"start"});document.fonts.ready.then(()=>true)');
     await interval(80);
@@ -54,6 +54,14 @@ try{
     assert.ok(await evaluate('document.querySelector("dialog img").naturalWidth>900'));
     assert.equal(await evaluate('document.querySelector("#hidePhoto").click();document.querySelector("dialog").open'),false);
  }
+ for (const [word,n] of [['tp',5],['нет_такой_команды',0],['напарник',6],['',30]]){
+   const display=await evaluate(`(()=>{let input=document.querySelector('#findCmd');input.value=${JSON.stringify(word)};input.dispatchEvent(new Event("input"));return [document.querySelectorAll('.entry:not([hidden])').length,document.querySelector('#noCmd').hidden]})()`);
+   console.log('filter',word,display);
+   const total=await evaluate("Array.from(document.querySelectorAll('.entry')).filter(x=>x.textContent.toLowerCase().includes("+JSON.stringify(word)+")).length");
+   assert.deepEqual(display,[total,!!total]);assert.ok(word?true:total>=28);
+ }
+ const shut=await evaluate(`(()=>{const el=document.querySelector('#fortMode');el.value=0;el.dispatchEvent(new Event('input'));return ['sites','raids','moon','cap'].every(k=>document.getElementById(k).disabled)})()`);
+ assert.equal(shut,true);await evaluate('document.getElementById("reset").click()');
  const label=await evaluate(`document.querySelector('[data-profile="extreme"]').click();document.querySelector('#onlyMile').click();document.querySelector('#download').click();document.querySelector('#feedback').textContent`);
  console.log(errors,label);assert.ok(label.includes('3-RedMileRules.zip'));
  for(let j=0;j<100&&!fs.existsSync(rules);j++)await interval(32);

@@ -40,6 +40,11 @@ namespace RedMile {
         public static bool Read(EntityAlive e,out State s) {
             return memory.TryGetValue(e.entityId,out s) && s.Unit==e && s.Order!=Move.None && Time.time<s.Until;
         }
+        internal static void ForgetTarget(EntityAlive unit,EntityPlayer p){
+            State s;
+            if(!Team.IsAlly(p,Team.Side(unit)) || !memory.TryGetValue(unit.entityId,out s) || s.Target!=p.entityId)return;
+            s.Order=Move.None;s.Target=-1;s.SeenNow=false;s.SeenAt=-99f;
+        }
         static bool Reloading(EntityAlive e) {
             if(e.inventory==null)return false;
             var item=e.inventory.holdingItemData;
@@ -55,8 +60,9 @@ namespace RedMile {
             s.SeenNow=s.Reload=false;
             if(e.Health<s.PreviousHP-2) s.LastHurt=t;
             s.PreviousHP=e.Health;
-            var p=e.GetAttackTarget() as EntityPlayer ?? e.GetRevengeTarget() as EntityPlayer;
-            if(!p || p.IsDead() || p.IsIgnoredByAI() || p.IsSpectator || p.IsSafeZoneActive())return;
+            var p=e.GetAttackTarget() ?? e.GetRevengeTarget();
+            if(!p || p.IsDead() || p.IsIgnoredByAI() || Team.Relation(e,p)!=-1)return;
+            if(p is EntityPlayer user && (user.IsSpectator || user.IsSafeZoneActive()))return;
             // Sight is required for a new report. Never turn a hearing-only event into a position update.
             if((p.position-e.position).sqrMagnitude>85*85 || !e.IsInViewCone(p.position+Vector3.up) || !e.CanSee(p))return;
             Vector3 pos=p.position;
@@ -78,7 +84,7 @@ namespace RedMile {
             State report=null;
             float range=27*27;
             foreach(var other in active) {
-                if(!other.SeenNow || other.Kit.Skill<2 || self==other) continue;
+                if(!other.SeenNow || other.Kit.Skill<2 || self==other || Team.Side(self.Unit)!=Team.Side(other.Unit)) continue;
                 float distance=(self.Unit.position-other.Unit.position).sqrMagnitude;
                 if(distance>=range || (self.Target!=other.Target && t-self.SeenAt<2f))continue;
                 range=distance;report=other;
@@ -183,6 +189,12 @@ namespace RedMile {
             var e=s.Unit;
             if(s.Order!=Move.None && t>=s.Until)s.Order=Move.None;
             if(s.Kit.Role==Role.Sentry || e.Buffs.HasBuff("SdcsIsHealing") || e.IsSleeping || e.IsSwimming()) {s.Order=Move.None;return;}
+            if(s.Order==Move.None && t>=s.NextMove && (s.Target<0 || t-s.SeenAt>2f)){
+                Vector3 guide;
+                if(Wing.Destination(e,out guide) || War.Destination(e,out guide)){
+                    Issue(s,Move.Rally,guide,t,2.2f,1.6f);return;
+                }
+            }
             if(s.Target<0 || t-s.SeenAt>7f) {
                 if(!s.Called && s.Target<0 && e.Buffs.HasBuff("rmPursuit")){
                     float radius=42*42;
@@ -221,7 +233,7 @@ namespace RedMile {
             State anchor=null;
             bool occupied=false;
             foreach(var mate in active) {
-                if(mate==s || mate.Target!=s.Target || t-mate.SeenAt>4.3f || (e.position-mate.Unit.position).sqrMagnitude>29*29)continue;
+                if(mate==s || Team.Side(mate.Unit)!=Team.Side(e) || mate.Target!=s.Target || t-mate.SeenAt>4.3f || (e.position-mate.Unit.position).sqrMagnitude>29*29)continue;
                 if(mate.Order!=Move.None && mate.Order!=Move.Rally){occupied=true;break;}
                 if(!mate.Kit.Shooter || mate.Unit.Health<mate.Unit.GetMaxHealth()*.35f || Reloading(mate.Unit))continue;
                 if(anchor==null || mate.SeenNow&&!anchor.SeenNow || mate.Kit.Elite && !anchor.Kit.Elite && mate.SeenNow==anchor.SeenNow)anchor=mate;
@@ -250,7 +262,7 @@ namespace RedMile {
             active.Clear();
             foreach(var entity in w.Entities.list) {
                 EntityAlive e=entity as EntityAlive;
-                if(!e || e.EntityClass==null || Fighter.Classify(e.EntityClass.entityClassName)==Role.None || e.IsDead() || e.isEntityRemote || e.Buffs==null || e.IsMarkedForUnload())continue;
+                if(!e || e.EntityClass==null || Fighter.Classify(e.EntityClass.entityClassName)==Role.None || e.IsDead() || e.AttachedToEntity || e.isEntityRemote || e.Buffs==null || e.IsMarkedForUnload())continue;
                 State s;
                 if(!memory.TryGetValue(e.entityId,out s) || s.Unit!=e) {
                     s=new State {Unit=e,Kit=Fighter.Of(e),Side=(e.entityId&1)==0?1:-1,PreviousHP=e.Health};

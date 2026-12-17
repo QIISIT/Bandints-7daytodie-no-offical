@@ -64,7 +64,7 @@ namespace RedMile {
         static bool In(Vector3i pos,int x,int z,int dist){
             return Math.Abs(pos.x-x)<=dist && Math.Abs(pos.z-z)<=dist;
         }
-        public static bool Protected(World w,int x,int z,int R){
+        public static bool Protected(World w,int x,int z,int R,int allySide=-1){
             var list=GameManager.Instance.GetPersistentPlayerList();
             if(list==null)return true;
             int buffer=R+7;
@@ -72,6 +72,9 @@ namespace RedMile {
             int bed=buffer+Math.Max(12,GamePrefs.GetInt(EnumGamePrefs.BedrollDeadZoneSize));
             foreach(var pp in list.Players.Values){
                 if(pp==null)continue;
+                // An online member can sleep at their own existing post.
+                // A survey for NEW construction never passes a side.
+                if(allySide>=0 && pp.EntityId>0 && Team.IsAlly(w.GetEntity(pp.EntityId) as EntityPlayer,allySide))continue;
                 if(pp.HasBedrollPos && In(pp.BedrollPos,x,z,bed))return true;
                 var claims=pp.GetLandProtectionBlocks();
                 if(claims!=null) foreach(var pos in claims)if(In(pos,x,z,claim))return true;
@@ -91,7 +94,7 @@ namespace RedMile {
             if(!w.IsPositionInBounds(center) || w.IsPositionRadiated(center) || center.y<8 || center.y>228)return 2;
             if(w.IsWithinTraderPlacingProtection(new Bounds(center,new Vector3(2*outer+10,44,2*outer+10)))||
                 w.IsPositionWithinPOI(center,outer+4) || w.isPositionInRangeOfBedrolls(center) || Protected(w,x,z,outer))return 3;
-            foreach(var p in w.Players.list)if(p && In(new Vector3i(p.position),x,z,outer+16))return 4;
+            foreach(var p in w.Players.list)if(p && In(WorldGrid.At(p.position),x,z,outer+16))return 4;
             int lo=256,hi=0;
             for(int dx=-R;dx<=R;dx+=R)for(int dz=-R;dz<=R;dz+=R){
                 int y=w.GetTerrainHeight(x+dx,z+dz);

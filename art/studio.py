@@ -262,9 +262,31 @@ artcam=camera('Каталог',(0,0,10),7.12);s.camera=cam
 floor=box('Подложка для витрины',(0,0,-.57),(12,10,.34),slate,.02)
 floor.hide_render=True
 s.render.resolution_x=s.render.resolution_y=160
+def clean_icon(path):
+    """Package only the PNG image and colour information. Keep IDAT unchanged."""
+    import zlib
+    original=path.read_bytes()
+    if original[:8]!=bytes.fromhex('89504e470d0a1a0a'):
+        raise ValueError('Expected Blender PNG output')
+    pos=8
+    out=bytearray(original[:8])
+    while pos<len(original):
+        size=int.from_bytes(original[pos:pos+4],'big')
+        end=pos+12+size
+        kind=original[pos+4:pos+8]
+        if end>len(original) or zlib.crc32(original[pos+4:end-4])!=int.from_bytes(original[end-4:end],'big'):
+            raise ValueError('Invalid PNG chunk')
+        if kind in (b'IHDR',b'PLTE',b'IDAT',b'IEND',b'sRGB',b'gAMA',b'cHRM',b'tRNS',b'pHYs',b'sBIT'):
+            out.extend(original[pos:end])
+        pos=end
+    if not out.endswith(b'IEND'+bytes.fromhex('ae426082')):
+        raise ValueError('Incomplete PNG')
+    if original!=out:
+        path.write_bytes(out)
 def render(p):
     s.render.filepath=str(p)
     b.ops.render.render(write_still=True)
+    if Path(p).parent==icons:clean_icon(Path(p))
 def center_asset(c):
     b.context.view_layer.update()
     pts=[o.matrix_world@Vector(x) for o in c.objects if o.type in ('MESH','CURVE') for x in o.bound_box]

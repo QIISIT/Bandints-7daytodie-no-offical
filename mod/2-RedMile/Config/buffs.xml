@@ -212,4 +212,56 @@
       <duration value="40" />
     </buff>
   </append>
+  <append xpath="/buffs">
+    <buff name="rmPactMile" remove_on_death="false" icon="ui_game_symbol_talk" icon_color="237,87,55" name_key="rmPactMile" description_key="rmPactMileDesc">
+      <stack_type value="ignore" />
+      <duration value="0" />
+    </buff>
+    <buff name="rmPactBreakers" remove_on_death="false" icon="ui_game_symbol_talk" icon_color="61,200,225" name_key="rmPactBreakers" description_key="rmPactBreakersDesc">
+      <stack_type value="ignore" />
+      <duration value="0" />
+    </buff>
+    <buff name="rmPactLock" remove_on_death="false" icon="ui_game_symbol_talk" icon_color="241,182,66" name_key="rmPactLock" description_key="rmPactLockDesc">
+      <stack_type value="ignore" />
+      <duration value="180" />
+    </buff>
+    <buff name="rmWingRest" remove_on_death="false" icon="ui_game_symbol_talk" icon_color="206,207,197" name_key="rmWingRest" description_key="rmWingRestDesc">
+      <stack_type value="ignore" />
+      <duration value="300" />
+    </buff>
+    <buff name="rmJoinMile" remove_on_death="false" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="40" />
+    </buff>
+    <buff name="rmJoinBreakers" remove_on_death="false" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="40" />
+    </buff>
+    <buff name="rmResign" remove_on_death="false" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="40" />
+    </buff>
+    <buff name="rmWingCall" remove_on_death="false" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="40" />
+    </buff>
+    <buff name="rmWingHold" remove_on_death="false" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="40" />
+    </buff>
+    <buff name="rmWingStop" remove_on_death="false" hidden="true">
+      <stack_type value="ignore" />
+      <duration value="40" />
+    </buff>
+  </append>
+  <append xpath="/buffs">
+    <buff name="rmRadaFree" remove_on_death="false" hidden="true" name_key="rmRadaFree" description_key="rmRepeatDesc" icon="ui_game_symbol_talk">
+      <stack_type value="ignore" />
+      <duration value="0" />
+    </buff>
+    <buff name="rmRadaSafe" remove_on_death="false" hidden="true" name_key="rmRadaSafe" description_key="rmRepeatDesc" icon="ui_game_symbol_talk">
+      <stack_type value="ignore" />
+      <duration value="0" />
+    </buff>
+  </append>
 </configs>

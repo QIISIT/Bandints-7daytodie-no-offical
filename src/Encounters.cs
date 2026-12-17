@@ -38,11 +38,12 @@ namespace RedMile {
             try {
                 var p=data.KillingEntity as EntityPlayer;
                 var victim=data.KilledEntitiy as EntityAlive;
-                if(victim && victim.EntityClass!=null && Fighter.Classify(victim.EntityClass.entityClassName)!=Role.None)Outposts.Killed(victim);
+                if(victim && victim.EntityClass!=null && Fighter.Classify(victim.EntityClass.entityClassName)!=Role.None){Outposts.Killed(victim);Wing.Killed(victim);}
                 if(!p||!victim||p==victim||p.world==null||p.world.IsRemote()||p.Buffs==null||p.IsDead()||p.IsSpectator)return;
                 if(victim.entityId==lastVictim && lastTick==Time.frameCount)return;
                 lastVictim=victim.entityId;lastTick=Time.frameCount;
                 if(Fighter.Classify(victim.EntityClass.entityClassName)!=Role.None){
+                    if(Team.IsAlly(p,Team.Side(victim)))return;
                     if(!p.Buffs.HasBuff("rmRaidLock")&&!p.Buffs.HasBuff("rmWanted")){
                         p.Buffs.AddBuff("rmWanted");++Bounties;
                     }
@@ -52,7 +53,7 @@ namespace RedMile {
                 var opts=EntityClass.list[EntityClass.FromString("rmRunner")].Properties;
                 if(p.Progression.GetLevel()<opts.GetInt("RMAmbushLevel") || p.IsSafeZoneActive())return;
                 foreach(string flag in mute)if(p.Buffs.HasBuff(flag))return;
-                if(p.world.IsWithinTraderArea(new Vector3i(p.position)))return;
+                if(p.world.IsWithinTraderArea(WorldGrid.At(p.position)))return;
                 ++Rolls;
                 if(!Roll(opts.GetInt("RMAmbushChance")) || Roof(p))return;
                 ++Ambushes;

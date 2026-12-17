@@ -9,6 +9,12 @@
         <consideration class="RedMileOrder, RedMile" />
         <consideration class="SelfNotHasBuff, SCore" buffs="SdcsIsHealing,buffHitStun" />
       </action>
+      <action name="rmPatrol" weight="1.90" entity_filter="IsSelf">
+        <task class="RedMilePatrol, RedMile" />
+        <consideration class="SdcsMayAct, NPCSdcsCharacters" />
+        <consideration class="RedMilePatrolling, RedMile" />
+        <consideration class="SelfNotHasBuff, SCore" buffs="SdcsIsHealing,buffHitStun" />
+      </action>
     </ai_package>
   </append>
 </configs>

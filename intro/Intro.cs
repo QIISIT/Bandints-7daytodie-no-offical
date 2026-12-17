@@ -5,7 +5,7 @@ using UnityEngine;
 using UnityEngine.Video;
 
 [assembly: AssemblyTitle("Red Mile Intro")]
-[assembly: AssemblyVersion("0.9.0.0")]
+[assembly: AssemblyVersion("0.10.0.0")]
 [assembly: AssemblyDescription("Optional fan-made menu film")]
 
 namespace RedMile.Film {
@@ -33,7 +33,7 @@ namespace RedMile.Film {
             var go=new GameObject("Red Mile • Screening");
             try{
                 active=go.AddComponent<Screening>();
-                active.StartMovie(new Uri(Path.GetFullPath(movie)).AbsoluteUri);
+                active.StartMovie(Path.GetFullPath(movie));
             }catch(Exception e){
                 UnityEngine.Object.Destroy(go);
                 Log.Warning("[RedMileIntro] Skipping film. "+e.GetType().Name);
@@ -44,7 +44,18 @@ namespace RedMile.Film {
     public sealed class Screening : MonoBehaviour {
         VideoPlayer player;
         AudioSource source;
-        bool closed,playing;
+        AudioClip clip;
+        bool closed,playing,started,muted;
+        float syncAt;
+        int corrections;
+        // Menu and music volume are independent of this dialogue. The lower of
+        // the listener level and the user's master level wins, applied only once.
+        void Gain(){
+            float master=Mathf.Clamp01(GamePrefs.GetFloat(EnumGamePrefs.OptionsOverallAudioVolumeLevel));
+            float listener=Mathf.Clamp01(AudioListener.volume);
+            source.volume=listener>.0001f?Mathf.Clamp01(master/listener):0f;
+            source.mute=muted || master<=0 || listener<=0;
+        }
         float deadline;
         GUIStyle hint;
         int lastHeight=-1;
@@ -53,7 +64,12 @@ namespace RedMile.Film {
             source.playOnAwake=false;
             source.spatialBlend=0f;
             source.loop=false;
-            source.volume=Mathf.Clamp01(GamePrefs.GetFloat(EnumGamePrefs.OptionsMenuMusicVolumeLevel));
+            source.ignoreListenerPause=true;
+            source.bypassReverbZones=true;
+            source.priority=1;
+            Gain();
+            try{clip=RadioTrack.Load(Path.Combine(Path.GetDirectoryName(localFile),"88.7.wav"));}
+            catch(Exception ex){Log.Warning("[RedMileIntro] Soundtrack fallback: "+ex.GetType().Name);}
             player=gameObject.AddComponent<VideoPlayer>();
             player.playOnAwake=false;
             player.isLooping=false;
@@ -61,10 +77,16 @@ namespace RedMile.Film {
             player.skipOnDrop=true;
             player.renderMode=VideoRenderMode.APIOnly;
             player.source=VideoSource.Url;
-            player.url=localFile;
-            player.audioOutputMode=VideoAudioOutputMode.AudioSource;
-            player.controlledAudioTrackCount=1;
-            player.SetTargetAudioSource(0,source);
+            player.url=new Uri(localFile).AbsoluteUri;
+            if(clip){
+                source.clip=clip;
+                player.audioOutputMode=VideoAudioOutputMode.None;
+            }else{
+                player.audioOutputMode=VideoAudioOutputMode.AudioSource;
+                player.controlledAudioTrackCount=1;
+                player.SetTargetAudioSource(0,source);
+            }
+            Log.Out("[RedMileIntro] 88.7 • audio "+(clip?"PCM stereo":"embedded fallback"));
             player.prepareCompleted+=Play;
             player.loopPointReached+=End;
             player.errorReceived+=Error;
@@ -84,12 +106,33 @@ namespace RedMile.Film {
         }
         void Update(){
             if(closed)return;
-            if(!player || GameManager.Instance==null || GameManager.Instance.World!=null ||
-               Time.realtimeSinceStartup>deadline) Close();
+            float now=Time.realtimeSinceStartup;
+            if(!player || GameManager.Instance==null || (!GameManager.IsDedicatedServer && GameManager.Instance.World!=null) ||
+               now>deadline){Close();return;}
+            if(!playing || !source)return;
+            Gain();
+            if(!clip || player.frame<0 || !player.texture || now<syncAt)return;
+            syncAt=now+.4f;
+            double time=player.time;
+            if(double.IsNaN(time) || time<0 || time>=clip.length-.08f)return;
+            int desired=(int)(time*clip.frequency);
+            if(!started){
+                started=true;
+                source.timeSamples=desired;
+                source.Play();
+                return;
+            }
+            // A single seek after a stall is less audible than resampling every frame.
+            if(source.isPlaying && Math.Abs(source.timeSamples-desired)>clip.frequency*.16f){
+                source.timeSamples=desired;corrections++;
+            }
         }
         public void Close(){
             if(closed)return;
             closed=true;
+            if(source)source.Stop();
+            if(player)player.Stop();
+            if(playing)Log.Out("[RedMileIntro] End • PCM started="+started+" resync="+corrections);
             enabled=false;
             Destroy(gameObject);
         }
@@ -101,11 +144,15 @@ namespace RedMile.Film {
                 player.errorReceived-=Error;
                 player.Stop();
             }
-            if(source)source.Stop();
+            if(source){source.Stop();source.clip=null;}
+            if(clip)Destroy(clip);
         }
         void OnGUI(){
             if(closed || !player)return;
             Event ev=Event.current;
+            if(ev.type==EventType.KeyDown && ev.keyCode==KeyCode.M){
+                muted=!muted;if(source)Gain();ev.Use();return;
+            }
             if(ev.type==EventType.MouseDown || (ev.type==EventType.KeyDown &&
                (ev.keyCode==KeyCode.Escape || ev.keyCode==KeyCode.Space || ev.keyCode==KeyCode.Return))){
                 ev.Use();
@@ -134,12 +181,12 @@ namespace RedMile.Film {
                     hint.fontSize=Mathf.Clamp(Mathf.RoundToInt(h/58f),14,56);
                     hint.normal.textColor=Color.white;
                 }
-                var area=new Rect(w-hint.fontSize*12.6f,h-hint.fontSize*3.6f,
-                                  hint.fontSize*11f,hint.fontSize*2.1f);
+                var area=new Rect(w-hint.fontSize*18.6f,h-hint.fontSize*3.6f,
+                                  hint.fontSize*17f,hint.fontSize*2.1f);
                 GUI.color=new Color(0,0,0,.56f);
                 GUI.DrawTexture(area,Texture2D.whiteTexture);
                 GUI.color=Color.white;
-                GUI.Label(area,"ESC   /   SPACE    ›",hint);
+                GUI.Label(area,muted?"M  /  OFF       ESC   /   SPACE    ›":"M  /  ON       ESC   /   SPACE    ›",hint);
             }finally{
                 GUI.color=previousColor;
                 GUI.depth=previousDepth;

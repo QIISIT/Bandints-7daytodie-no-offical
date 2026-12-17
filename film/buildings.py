@@ -81,7 +81,7 @@ def fort_scene(c,which,night=False,show_lights=True,detail=1):
         if show_lights:
             o=bulb(marker,'Маркер',(x,y-.272,z+.237),(1,.055,.009) if isred else (1,.49,.153),28 if isred else 57,.23)
             lamps.append(o)
-    for ln in (film.parent/'build/2-RedMile/Forts'/('Post%d.rmf'%which)).read_text().splitlines()[1:]:
+    for ln in (film.parent/'mod/2-RedMile/Forts'/('Post%d.rmf'%which)).read_text().splitlines()[1:]:
         tag,x,z,y,key,rotation=ln.split();x,z,y,rotation=map(int,(x,z,y,rotation))
         if tag=='G':slots.append((key[2:],(x,y,z-1),rotation))
         else:grid[x,y,z]=(key,rotation)

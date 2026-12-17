@@ -1,183 +1,155 @@
-# Macro photography sets and original engraved lettering.
-import subprocess as sp
-fonts={}
-def lettering(c,t,loc,width,key,sizeY=None,d=.003,r=.001,orientation=(0,0,0),parent=None,bold=True,spacing=1):
-    if bold not in fonts:
-        choice=os.environ.get('FONT_TITLE' if bold else 'FONT_MONO')
-        if not choice:
-            fname='OpenSans-CondensedExtraBold.ttf' if bold else 'DejaVuSansMono-Bold.ttf'
-            choice=Path('/usr/share/fonts/TTF')/fname
-            if not choice.is_file():choice=sp.check_output(['fc-match','-f','%{file}','sans:bold' if bold else 'mono:bold'],text=True)
-        fonts[bold]=b.data.fonts.load(str(choice),check_existing=True)
-    txt=b.data.curves.new(t,'FONT');txt.body=t;txt.font=fonts[bold];txt.space_character=spacing
-    txt.align_x='CENTER';txt.align_y='CENTER';txt.extrude=d;txt.bevel_depth=r;txt.bevel_resolution=2;txt.resolution_u=7
-    o=b.data.objects.new(t,txt);c.objects.link(o)
-    txt.materials.append(mats[key]);b.context.view_layer.update()
-    factor=width/max(.001,o.dimensions.x)
-    o.scale=(factor,factor if sizeY is None else sizeY/max(.001,o.dimensions.y),factor)
-    o.rotation_euler=orientation;o.location=loc;o.parent=parent
-    return o
-def pull(c,source,starts,coord,orient,scale):
-    with b.data.libraries.load(str(art/source),link=False) as (library,target):
-        target.collections=[name for name in library.collections if name.startswith(starts)][:1]
-    sub=target.collections[0];c.children.link(sub)
-    root=next(o for o in sub.objects if o.parent is None and o.type=='EMPTY')
-    root.location=coord;root.rotation_euler=orient;root.scale=(scale,)*3
-    return sub,root
-def grainstage(name,pos):
-    c=collection(name)
-    f=Factory(c,'Импровизированный стол',pos)
-    for i in range(-4,5):
-        f.cube('Доска' if i%2 else 'Фанера',(0,i*.709,-.128),9.2,.695,.246)
-        for x in [-1.83,1.48]:
-            for dy in [-.263,.247]:f.rod('Графит',(x,i*.709+dy,-.03),(x,i*.709+dy,.008),.03,n=12)
-    f.cube('Антрацит',(0,0,4.12),12,13,.08)
-    f.cube('Графит',(0,3.58,2.04),14,.12,4.2)
-    f.cube('Антрацит',(5.52,0,2.04),.11,14,4.16)
-    f.cube('Антрацит',(-5.52,0,2.04),.11,14,4.16)
-    f.finish(.009)
-    return c
-def cartridge(f,p,a,live=True,scale=1):
-    axis=V(a).normalized();center=V(p)
-    for start,stop,r0,r1,ink in [
-        (-.031,-.026,.009,.009,'Никель'),(-.026,.017,.0085,.0083,'Эмаль'),
-        (.017,.022,.0083,.0057,'Эмаль'),(.022,.028,.0057,.0057,'Эмаль'),(.028,.045,.0053,.001,'Руда')]:
-        if live or start<.028:
-            f.rod(ink,center+axis*start*scale,center+axis*stop*scale,r0*scale,r1*scale,12)
-radio=V((152,1,6.72))
-setA=grainstage('03    /    Частота',radio)
-rc,rroot=pull(setA,'RedMile-Radio.blend','rmIntel',radio+V((-.062,.053,.194)),(.045,0,-.183),.99)
-needle=next(o for o in rc.objects if o.name.startswith('Засечка'))
-for k,x in [(80,-.227),(102,-.23),(117,-.121),(127,.225),(131,.224),(139,.022),(142,.106),(148,.083),(153,.091),(162,.088)]:
-    move(needle,(x,.231,.313),k)
-dial=pivot('Настройка',rc,rroot,(.246,-.164,.327))
-for obj in list(rc.objects):
-    if not obj.name.startswith(('Метка','Ручка')):continue
-    offset=obj.location.copy()-dial.location
-    obj.parent=dial;obj.location=offset
-for k,a in [(90,1.16),(113,.77),(126,-1.47),(137,.02),(144,-.61),(152,-.44)]:
-    dial.rotation_euler.z=a;kv(dial,'rotation_euler',k)
-label=lettering(setA,'88.7',(0,.494,.252),.219,'Шкала',d=.008,parent=rroot,bold=False,spacing=1.05)
-lettering(setA,'RM / RX-7',(-.203,-.343,.245),.229,'Полоса',parent=rroot,bold=False)
-eye=Factory(setA,'Индикатор',parent=rroot)
-eye.rod('Сигнал',(.33,.496,.226),(.33,.496,.266),.034,n=16);eye.finish()
-indicator=bulb(setA,'Найден сигнал',(.33,.496,.274),(1,.032,.013),0,.048,rroot)
-for k,amp in [(88,0),(118,0),(119,1.4),(121,.048),(129,.06),(131,2.7),(135,.027),(139,.92),(143,.077),(146,2.63),(165,1.64),(168,2.41),(176,.01)]:indicator.data.energy=amp;kv(indicator.data,'energy',k)
-lighting(setA,'Шкала',tuple(radio+V((-.18,.53,1.139))),tuple(radio),11,.91,(1,.52,.156),.259)
-lighting(setA,'Ключ',tuple(radio+V((-1.88,-.57,2.39))),tuple(radio),96,1.92,(.553,.742,1),.427)
-lighting(setA,'Лампа',tuple(radio+V((1.705,.86,1.672))),tuple(radio),80,1.05,(1,.237,.089),.624)
-bulb(setA,'Циферблат',(.05,.245,.379),(1,.521,.147),.632,.077,rroot)
-pull(setA,'RedMile.blend','rmTag',radio+V((.841,-.337,.036)),(.022,0,-.327),.403)
-cc,card=pull(setA,'RedMile.blend','rmBlack',radio+V((-.844,-.196,.111)),(.063,.013,.333),.619)
-f=Factory(setA,'Калибр',radio)
-for j in range(8):
-    a=.567+R(-.18,.216)
-    cartridge(f,(.684+.173*j,.391-.039*j,.067),(sin(a),cos(a),0),scale=7.44)
-f.finish(.0016)
-wire(setA,'Шнур',[radio+V((-.42-.57*sin(i*.048),.39+.67*i/24,.059+.14*math.exp(-.32*i))) for i in range(82)],.023,'Обод')
-strong=V((-164,1,6.18))
-setB=grainstage('04    /    Касса',strong)
-f=Factory(setB,'Заперто',strong)
-for a in [-1,1]:
-    f.cube('Панцирь',(a*.743,0,.298),.072,.932,.504)
-    f.cube('Окисел',(0,.438*a,.292),1.48,.061,.521)
-    for side in [-1,1]:f.cube('Графит',(.546*side,.458*a,.289),.073,.072,.534)
-f.cube('Графит',(0,0,.048),1.574,.979,.096)
-f.cube('Обод',(0,0,.203),1.45,.86,.247)
-f.cube('Никель',(0,.486,.558),1.28,.049,.067)
-f.cube('Графит',(0,-.488,.291),.757,.053,.205)
-f.cube('Стоп',(0,-.52,.291),.693,.019,.158)
-f.finish(.009)
-lettering(setB,'К А С С А   /   07',strong+V((0,-.533,.291)),.537,'Полоса',orientation=(pi*.5,0,0))
-hinge=pivot('Ось крышки',setB,None,strong+V((0,.46,.548)))
-g=Factory(setB,'Крышка',parent=hinge)
-g.cube('Стоп',(0,-.453,.112),1.602,.985,.201)
-g.cube('Никель',(0,-.451,.026),1.613,.99,.039)
-g.cube('Обод',(0,-.451,.005),1.461,.872,.048)
-g.cube('Фанера',(0,-.451,-.015),1.368,.744,.019)
-for x in (-.546,.546):
-    g.cube('Графит',(x,-.463,.143),.085,1.002,.183)
-    g.rod('Графит',(x-.086,.003,0),(x+.086,.003,0),.053,n=18)
-    g.cube('Никель',(x,-.872,.224),.156,.161,.038)
-for u in (-1,1):
-    g.rod('Графит',(.257*u,-.416,.207),(.257*u,-.416,.346),.032)
-    g.cube('Оцинковка',(.257*u,-.416,.24),.142,.124,.056)
-g.rod('Обод',(-.257,-.416,.34),(.257,-.416,.34),.047,n=16)
-g.finish(.008)
-lettering(setB,'07',(0,-.49,-.038),.49,'Стоп',sizeY=.526,orientation=(pi,0,0),parent=hinge)
-for k,a in [(400,0),(431,0),(435,.021),(452,-.879),(463,-1.967),(466,-1.887),(471,-1.932),(476,-1.925),(489,-1.925)]:
-    hinge.rotation_euler.x=a;kv(hinge,'rotation_euler',k)
-for j,x in enumerate((-.546,.546)):
-    latch=pivot('Защёлка',setB,None,strong+V((x,-.522,.368)))
-    f=Factory(setB,'Латунный замок',parent=latch)
-    f.cube('Эмаль',(0,-.019,.119),.166,.064,.274)
-    f.cube('Никель',(0,-.064,.099),.099,.037,.192)
-    f.cube('Графит',(0,-.066,.211),.144,.037,.033)
-    f.rod('Графит',(-.115,0,0),(.115,0,0),.03)
-    f.finish(.005)
-    for k,a in [(401,0),(414,0),(419,.724),(422,2.8),(425,2.44),(428,2.68)]:
-        latch.rotation_euler.x=a;kv(latch,'rotation_euler',k+j*8)
-f=Factory(setB,'Содержимое',strong)
-for j in range(7):
-    for k in range(2):
-        x=.231+.061*j
-        cartridge(f,(x,-.168+.361*k,.448),(0,1,0),scale=3.646)
-        f.cube('Руда',(x,-.199+.361*k,.405),.059,.071,.122)
-for k in range(5):
-    for j in range(3):
-        h=.417+.032*j
-        x=-.528+.163*k;y=.287
-        f.rod('Эмаль',(x,y,h-.025),(x,y,h),.078,n=24)
-        f.rod('Руда',(x,y,h),(x,y,h+.002),.062,n=24)
-        f.rod('Эмаль',(x,y,h+.002),(x,y,h+.005),.055,n=24)
-    lettering(setB,'7',strong+V((x,y,h+.007)),.056,'Руда',sizeY=.078,d=.012,orientation=(0,0,.35-.23*k))
-for k in range(3):
-    f.cube('Никель',(-.621,.197*k-.229,.399),.148,.19,.118)
-for j in range(13):
-    f.rod('Эмаль',(-.499+j*.043,-.364,.414),(-.499+j*.043,-.364,.522),.018,n=8)
-f.finish(.001)
-pull(setB,'RedMile.blend','rmTag',strong+V((-.214,-.06,.459)),(.045,-.018,.213),.284)
-q=Factory(setB,'Бумаги',strong)
-for k in range(6):
-    q.cube('Полоса',(-.25,-.097,.338+k*.019),.534,.461,.018,.076*k-.18)
-q.finish(.002)
-for k in range(11):
-    q=Factory(setB,'Реестр',strong+V((-.251,-.097,.445)),.2)
-    q.cube('Графит',(-.014,k*.03-.15,.0007),.436,.0024,.002)
-    q.finish()
-lettering(setB,'RM7',strong+V((-.415,-.292,.45)),.074,'Стоп',d=.011,orientation=(0,0,.217))
-for pos,col,eng,rad in [((1.61,-.981,1.84),(1,.356,.093),101,.89),((-1.357,-1.42,2.124),(.504,.689,1),134,1.5),((.29,.635,1.616),(1,.711,.323),37,.749)]:
-    lighting(setB,'Тайник',tuple(strong+V(pos)),tuple(strong+Z*.37),eng,rad,col,.736)
-# End plate. Grained metal with a hand-authored tag, simple original mark and separate lights.
-titles=V((226,14,7.5))
-setC=collection('05    /    Титр')
-patina('Тёмная пластина','25262a','0e1015',1.5,.75,.54,.37,(1,1.2,4))
-patina('Белая краска','fff2cb','bcab8c',8.8,.51,.33,.26)
-patina('Сигнальная краска','f03219','992514',5.6,.51,.38,.29)
-s=Factory(setC,'Сталь',titles)
-s.cube('Тёмная пластина',(0,.106,0),18,.138,12)
-s.cube('Антрацит',(0,.05,5),25,28,.178)
-for i in (-1,1):
-    for x in (-3.5,3.5):
-        s.rod('Руда',(x,.049,i*1.573),(x,-.008,i*1.573),.052,n=8)
-        s.rod('Обод',(x,.029,i*1.573),(x,-.014,i*1.573),.021,n=8)
-    for k in range(11):
-        s.cube('Руда',(i*(3.54+.112*k),.028,-.12),.046,.03,6,Matrix.Rotation(.344,3,'Y'))
-    s.cube('Руда',(.653,.039,i*.863),4.71,.043,.013)
-s.finish(.002)
-vertical=(pi/2,0,0)
-def logo(word,x,z,w,h,key,space=1,tall=True):
-    return lettering(setC,word,titles+V((x,-.065,z)),w,key,h,d=.019 if tall else .009,r=.0034 if tall else .003,orientation=vertical,bold=tall,spacing=space)
-logo('КРАСНАЯ',-.238,.208,2.951,.884,'Белая краска')
-logo('МИЛЯ',2.206,.207,1.64,.882,'Сигнальная краска')
-logo('ФАНАТСКИЙ МОД ДЛЯ 7 DAYS TO DIE',.661,-.559,4.664,.144,'Полоса',1.201,False)
-sub,medal=pull(setC,'RedMile.blend','rmTag',titles+V((-2.363,-.331,-.097)),(pi*.5,0,-.127),1.036)
-for k in range(598,728,3):
-    t=(k-601)/24
-    pose(medal,titles+V((-2.366+.086*sin(t*2.8),-.343-.056*sin(t*1.9),-.101+.026*cos(5.6*t))),(pi*.49+.093*cos(2.9*t),-.158+.138*sin(t*2.8),-.188+.22*cos(t*1.91)),k)
-lighting(setC,'Ключ',tuple(titles+V((-1.591,-3.169,2.586))),tuple(titles),292,3.684,(1,.838,.666),.63)
-lighting(setC,'Кобальт',tuple(titles+V((3.01,-2.08,1.28))),tuple(titles),105,1.46,(.426,.64,1),.24)
-beam=bulb(setC,'Движение света',titles+V((-4.5,-1.241,.146)),(1,.445,.163),110,.556)
-for k,loc,power in [(605,(-5.11,-1.2,-.227),122),(625,(-1.63,-1.41,.173),84),(657,(2.88,-1.33,-.168),90),(691,(5.58,-.53,-.418),53),(720,(7.2,-.98,-1.047),0)]:
-    move(beam,titles+V(loc),k);beam.data.energy=power;kv(beam.data,'energy',k)
-spinning_air(fx,'Титр   /   Искры',121,titles+V((-.115,-3.133,-2.09)),2.85,-.288,1.93,609,717,'Искра',True,.0042)
+"""The letter crosses a threshold. Its markings tie the two cuts together."""
+if 'operator' not in globals():
+    load_module('performers')
+load_module('letter')
+papers()
+
+def threshold():
+    c=collection('04    /    ПОД ДВЕРЬЮ')
+    p=script(c,None,'Порог',hatch)
+    floor=Bench(c,'Тёмная часть коридора',parent=p)
+    floor.cube('Матовая сталь',(0,0,-.030),2,2,.051)
+    for j in range(-6,7):
+        floor.cube('Шпон',(.144*j,0,-.0039),.1423,2,.0076)
+        for side in (-1,1):
+            for y in (-.327,.127):
+                floor.screw(.144*j+.054*side,y,-.0008,.0026)
+    floor.finish(.0004)
+    threshold=Bench(c,'Нижний замок',parent=p)
+    threshold.cube('Зелёная эмаль',(0,.02,.614),2.11,.058,1.066)
+    threshold.cube('Шнур',(0,-.007,.088),2.02,.037,.025)
+    threshold.cube('Матовая сталь',(0,-.026,.112),2.08,.017,.061)
+    for i in range(-7,8):
+        x=.113*i
+        threshold.cube('Окисел',(x,-.012,.43),.056,.011,.561)
+        threshold.rod('Никель',(x,-.034,.119),(x,-.039,.119),.008,n=8)
+        threshold.cube('Горчица',(x,-.036,.095),.055,.001,.013)
+        threshold.rod('Шнур',(x,-.039,.119),(x,-.040,.119),.003,n=8)
+    for side in (-1,1):
+        threshold.cube('Дюраль',(.306*side,0,.321),.049,.154,.633)
+        threshold.cube('Шнур',(.306*side,-.012,.026),.075,.169,.052)
+    threshold.finish(.0013)
+    for k in (-1,1):
+        cur=script(c,p,'Пружина',(.183*k,-.018,-.001),(pi*.5,0,0))
+        f=Bench(c,'Распорки',parent=cur)
+        f.cube('Матовая сталь',(0,.064,0),.03,.127,.062)
+        f.screw(0,.071,.033,.0052)
+        f.screw(0,.021,.033,.0052)
+        f.finish(.0004)
+    dirt=Bench(c,'Щепки',parent=p)
+    for j in range(487):
+        x=R(-.428,.421);y=R(-.471,.092)
+        if abs(x)<.126 and abs(y)<.243:continue
+        z=R(.0002,.0019)
+        dirt.stone(rand.choice(['Пепел','Руда','Свинец','Антрацит']),(x,y,z*.19),(z,.721*z,.38*z),.641,.241,6,4,R(-pi,pi))
+    dirt.finish()
+    hand=script(c,p,'Рука Рады',(0,.116,.038))
+    tip=glove(c,hand,1,'flat',True)
+    sleeve=Bench(c,'Рукав',parent=hand)
+    sleeve.rod('Спецодежда',(0,.018,0),(0,.364,.104),.042,.075,24)
+    sleeve.rod('Горчица',(0,.082,.013),(0,.121,.028),.057,.061,24)
+    sleeve.finish()
+    envelope=dispatch(c,p)
+    for f in range(478,544):
+        u=ease(485,516,f)
+        slide=ease(504,525,f)
+        release=ease(510,528,f)
+        y=.126-.194*u-.082*slide
+        x=.006+.014*sin(u*pi)-.012*u
+        angle=-.093+.154*u+.045*slide
+        pose(envelope,(x,y,.00045+.00038*bell((f-506)/4)),(.003*bell((f-511)/4),.002,angle),f)
+        m=rot(-.116+.034*u)@tilt(.135)
+        contact=V((x+.029,y+.032+.392*release,.0141+.021*release))
+        pose(hand,contact-m@tip,m,f)
+    light(c,p,'Коридор',(-.188,-.241,.226),(0,-.088,0),1.2,.331,.11,(.316,.608,1))
+    light(c,p,'Щель',(.181,.148,.086),(0,-.09,0),2.63,.239,.047,(1,.429,.116))
+    light(c,p,'Рабочий свет',(-.409,.23,.315),(0,.052,0),4.38,.238,.197,(.12,.706,.976))
+    lamp=spot(c,p,'Фонарик',(.335,-.313,.341),(.115,-.142,0),.86,.786,(1,.62,.311))
+    for f in range(478,544,3):
+        aim(lamp,(mix(.337,-.133,ease(494,544,f)),-.149,0))
+        kv(lamp,'rotation_euler',f)
+
+def receiver(c,p):
+    root=script(c,p,'Приёмник игрока',(-.151,.031,.0026),(0,0,.181))
+    f=Bench(c,'Приёмник',parent=root)
+    f.cube('Бакелит',(0,0,.012),.086,.155,.024)
+    f.cube('Зелёная эмаль',(0,0,.023),.082,.15,.012)
+    f.cube('Матовая сталь',(0,.033,.03),.078,.053,.006)
+    f.cube('Уголь',(0,.033,.033),.074,.049,.004)
+    for j in range(11):
+        f.slot('Уголь',-.004,-.004-.005*j,.029,.061,.003,.001)
+    for j in (-1,1):
+        f.screw(.031*j,.064,.029,.0021)
+        f.screw(.032*j,-.066,.029,.0021)
+    for j in range(24):
+        x=-.028+j*.0024
+        f.cube('Люминофор',(x,.017,.035),.001,.004 if j%3 else .007,.001)
+    f.cube('Стрелка',(.006,.017,.036),.0015,.008,.0006)
+    f.disk('Светодиод',.027,.046,.035,.0025,.002)
+    f.rod('Хром',(-.026,.066,.019),(-.026,.229,.019),.0035,n=16)
+    f.rod('Шнур',(-.026,.067,.019),(-.026,.09,.019),.0052,n=16)
+    f.rod('Бакелит',(.024,.069,.021),(.024,.086,.021),.009,n=16)
+    f.disk('Бакелит',.018,-.045,.031,.016,.013)
+    f.disk('Хром',.018,-.045,.043,.013,.002)
+    f.cube('Разметка',(.019,-.045,.045),.002,.022,.001,.42)
+    f.finish(.00048)
+    label(c,root,'88,7',(0,.035,.036),.049,'Радиолампа',.013,'mono')
+    label(c,root,'ПЕРЕХВАТ',(-.007,-.064,.03),.035,'Трафарет',.0051,'title',spc=1.08)
+    lamp=bulb(c,'Повторный сигнал',(.029,.049,.043),(1,.14,.02),.081,.008,root)
+    active([(535,0),(543,.055),(548,.016),(555,.067),(567,.005),(571,.049),(579,.037),(596,.073),(601,0),(612,.026),(635,.043),(638,0)],lamp)
+    tube(c,root,'Ремешок',[(-.039,-.017,.012),(-.072,-.041,.006),(-.066,-.127,.005),(-.002,-.138,.003),(.012,-.068,.006)],'Шнур',.0028)
+
+def shelter_desk():
+    c=collection('05    /    ПИСЬМО')
+    p=script(c,None,'Стол выжившего',shelter)
+    table=Bench(c,'Старая доска',parent=p)
+    for i in range(-6,7):
+        table.cube('Шпон',(0,i*.072,-.0094),1.62,.0708,.0183)
+        for x in (-.213,.164):
+            table.disk('Бакелит',x,i*.072+.023,-.0024,.004,.0023,18)
+    table.finish(.0005)
+    air=Bench(c,'Пыль',parent=p)
+    for j in range(470):
+        x=R(-.23,.23);y=R(-.132,.136)
+        if abs(x)<.108 and abs(y)<.068:continue
+        r=R(.000094,.00087)
+        air.stone(rand.choice(['Пепел','Руда','Шнур','Фанера']),(x,y,.00018),(r,r*.48,r*.38),.63,.24,5,4,R(-pi,pi))
+    air.finish()
+    receiver(c,p)
+    # The flap still carries the same diagonal strip as the previous shot.
+    envelope=dispatch(c,p)
+    envelope.location=(.038,.017,.00024);envelope.rotation_euler=(0,0,.329)
+    letter(c,p)
+    brass=Bench(c,'Гильзы',parent=p)
+    for j in range(4):
+        center=V((.141+j*.017,-.039-.016*sin(j),.0068))
+        axis=V((.428+.069*j,.915,0)).normalized()
+        brass.rod('Патина',center-axis*.019,center+axis*.021,.0057,.0054,24)
+        brass.rod('Золото',center-axis*.022,center-axis*.019,.006,.006,24)
+        brass.rod('Уголь',center+axis*.021,center+axis*.0213,.0049,n=19)
+        brass.rod('Хром',center-axis*.022,center-axis*.0222,.0028,n=19)
+    brass.finish(.00027)
+    pencil=script(c,p,'Карандаш',(.021,-.088,.0044),(0,0,-.083))
+    f=Bench(c,'Почтовый карандаш',parent=pencil)
+    f.rod('Кровавая эмаль',(-.049,0,0),(.053,0,0),.0046,n=6)
+    f.rod('Фанера',(-.061,0,0),(-.049,0,0),.0013,.0046,6)
+    f.rod('Графит',(-.064,0,0),(-.061,0,0),.00051,.0013,6)
+    f.rod('Золото',(.05,0,0),(.061,0,0),.0047,n=16)
+    f.rod('Разметка',(.061,0,0),(.067,0,0),.0046,n=16)
+    f.finish(.00025)
+    lamp=light(c,p,'Керосинка',(.204,-.062,.218),(0,0,0),.98,.123,.084,(1,.681,.346))
+    for f in range(537,656,4):
+        lamp.data.energy=.936+.053*sin(f*.271)+.034*sin(f*.793)
+        kv(lamp.data,'energy',f)
+    light(c,p,'Сталь',(-.178,-.23,.222),(0,0,0),.66,.19,.14,(.419,.659,1))
+    light(c,p,'Рим',(-.165,.19,.105),(-.12,.026,.025),.35,.107,.084,(.121,.559,1))
+    beam=spot(c,p,'Ручной фонарь',(.257,.116,.384),(0,0,0),1.51,.663,(1,.863,.609),.029)
+    for f in range(536,657,2):
+        t=ease(529,566,f)
+        q=ease(560,655,f)
+        aim(beam,(.27-.197*t-.154*q,.037-.043*q,.008))
+        kv(beam,'rotation_euler',f)
+
+threshold()
+shelter_desk()
+load_module('title')

@@ -56,6 +56,14 @@
       <property name="RMAmbushLevel" value="6" />
       <property name="RMSkill" value="3" />
       <property name="SdcsWildEngageMetres" value="32" />
+      <property name="RMPatrols" value="1" />
+      <property name="RMPatrolMinutes" value="12" />
+      <property name="RMPatrolLevel" value="6" />
+      <property name="RMTrucks" value="1" />
+      <property name="RMDropChance" value="70" />
+      <property name="RMBaseWars" value="1" />
+      <property name="RMBaseMoon" value="1" />
+      <property name="RMMoonMax" value="0" />
       <property name="RMForts" value="1" />
       <property name="RMFortSpacing" value="520" />
       <property name="RMFortDays" value="5" />
@@ -371,6 +379,48 @@
     <entity_class name="rmBagCashier" extends="EntityLootContainerBoss">
       <property name="UserSpawnType" value="Console" />
       <property name="LootList" value="rmPouchCashier" />
+    </entity_class>
+    <entity_class name="rmRoadTruck" extends="vehicleTruck4x4">
+      <property name="Class" value="EntityRedMileTruck, RedMile" />
+      <property name="UserSpawnType" value="None" />
+      <property name="HideInSpawnMenu" value="true" />
+      <property name="MapIcon" value="" />
+      <property name="NavObject" value="" />
+      <property class="Explosion">
+        <property name="RadiusBlocks" value="0" />
+        <property name="RadiusEntities" value="0" />
+        <property name="BlockDamage" value="0" />
+        <property name="EntityDamage" value="0" />
+      </property>
+    </entity_class>
+  </append>
+  <append xpath="/entity_classes">
+    <entity_class name="rmRada" extends="npcSdcsBaseFemale" ignore="AIPackages,BagItems,HarvestItems,ItemsOnEnterGame,Buffs">
+      <property name="Class" value="EntityRedMileOperator, RedMile" />
+      <property name="Tags" value="entity,female,npc,human,rmOperator,no_voice" />
+      <property name="Archetype" value="Jane" />
+      <property name="Names" value="rmRada" />
+      <property name="Titles" value="" />
+      <property name="Hirable" value="false" />
+      <property name="IsQuestGiver" value="false" />
+      <property name="IsEnemyEntity" value="false" />
+      <property name="UserSpawnType" value="None" />
+      <property name="ExperienceGain" value="0" />
+      <property name="LootDropProb" value="0" />
+      <property name="SdcsCustomCharacters" value="false" />
+      <property name="SdcsSpawnAmmo" value="false" />
+      <property name="SdcsSpawnStock" value="" />
+      <property name="SdcsSpawnWater" value="" />
+      <property name="MoveSpeed" value="1.6" />
+      <property name="MoveSpeedAggro" value="3.6,3.6" />
+      <property name="MoveSpeedPanic" value="0" />
+      <property name="MoveSpeedRand" value="0,0" />
+      <effect_group name="rmRadaGear">
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorRogueHelmet" equip_slot="Head" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorMinerOutfit" equip_slot="Chest" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorMinerGloves" equip_slot="Hands" />
+        <triggered_effect trigger="onSelfFirstSpawn" action="SetItemInSlot" item_name="armorMinerBoots" equip_slot="Feet" />
+      </effect_group>
     </entity_class>
   </append>
 </configs>

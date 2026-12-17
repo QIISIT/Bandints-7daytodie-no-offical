@@ -4,23 +4,23 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Красная миля • Гид и настройка мода 0.9.0</title>
+<title>Красная миля • Гид и настройка мода 0.10.0</title>
 <link rel="icon" href="@@rmTag@@">
 <style>@@style.css@@</style>
 </head>
 <body>
 <div class="wrap" id="top">
 <header>
-  <a class="brand" href="#top"><i></i> RED MILE &nbsp; / &nbsp; 0.9.0</a>
-  <nav aria-label="Разделы"><a href="#install">Установка</a><a href="#quality">Графика</a><a href="#radio">Встречи</a><a href="#forts">Базы</a><a href="#crew">Бойцы</a><a href="#tune">Сложность</a></nav>
+  <a class="brand" href="#top"><i></i> RED MILE &nbsp; / &nbsp; 0.10.0</a>
+  <nav aria-label="Разделы"><a href="#install">Установка</a><a href="#quality">Графика</a><a href="#radio">Сигнал</a><a href="#forts">Базы</a><a href="#crew">Бойцы</a><a href="#tune">Сложность</a><a href="#admin">F1</a></nav>
 </header>
 <main>
 <div class="hero">
  <div><div class="kicker">7 Days to Die &nbsp; / &nbsp; 3.5 b16 &nbsp; / &nbsp; Steam</div>
  <h1>Красная <span>миля</span></h1>
- <p>У шлагбаума горит красный фонарь. Часовая ещё смотрит на дорогу, а двое уже обходят тебя со двора. Где-то наверху лежит выручка Кассира.</p>
- <div class="actions"><a href="#install" class="primary">Начать игру</a><a href="#tune" class="ghost">Настроить банду</a></div></div>
- <div class="art" aria-hidden="true"><img alt="" src="@@rmIntel@@"><img alt="" src="@@rmBlack@@"><img alt="" src="@@rmTag@@"></div>
+ <p>Рада зовёт на помощь по частоте 88,7. В эфире снова звучит её голос. Те же слова, тот же вдох. На этот раз у ворот тебя уже ждут.</p>
+ <div class="actions"><a href="#radio" class="primary">Принять сигнал</a><a href="#tune" class="ghost">Настроить мир</a><a href="#admin" class="ghost">Команды F1</a></div></div>
+ <div class="art" aria-hidden="true"><img alt="" src="@@rmIntel@@"><img alt="" src="@@rmLetter@@"><img alt="" src="@@rmTag@@"></div>
 </div>
 <aside class="strip"><strong>Перед запуском</strong><p>Выключи Easy Anti-Cheat. Сохрани резервную копию мира или создай новый. Заставы добавляют в сохранение собственные блоки.</p></aside>
 <section id="install">
@@ -29,7 +29,7 @@
  <li>Закрой игру и сервер. В Steam открой локальные файлы <b>7 Days to Die</b> и найди или создай там папку <code>Mods</code>. Если уже пользуешься папкой модов в профиле, можешь выбрать её.</li>
  <li>Распакуй мод прямо в <code>Mods</code>. Если у тебя архив <b>ModOnly</b> из GitHub, добавь ещё <a href="https://github.com/SphereII/SphereII.Mods/releases/tag/3.5.11.1859">SCore 3.5.11.1859</a> и <a href="https://7daystodiemods.com/mods/npccore">NPCCore 3.5.02</a>. В локальном архиве <b>Win-Linux</b> все три папки уже есть. Сохрани штатный <code>0_TFP_Harmony</code>.</li>
  <li>В лаунчере модифицированной игры сними галочку <b>Use EasyAntiCheat</b>. Запусти игру с включёнными врагами. Для первой пробы подойдёт новый мир <b>Navezgane</b>.</li>
- <li>Выйди за границы охраняемой зоны и защиты новичка. В рецептах найди <b>«Ложный вызов»</b>. Прочитай записку на открытом месте, стоя на земле. Через 8 секунд к тебе выйдут двое.</li>
+ <li>Загрузи мир. Оставь свободное место в рюкзаке для <b>«Письма Рады • 88,7»</b>. Прочти его, чтобы начать «Повтор». Фракции действуют в мире с самого начала.</li>
  </ol></div><div>
  <div class="path">Структура после распаковки</div>
  <pre>Mods/
@@ -45,6 +45,7 @@
  </div></div>
  <details><summary>Кооператив и выделенный сервер</summary><p>У всех игроков и на сервере должны совпадать версия игры, три основных каталога и правила мира. В серверной конфигурации задай <code>EACEnabled</code> значение <code>false</code>. Клиентское интро можно устанавливать отдельно. В мире с отключёнными противниками часть событий недоступна.</p></details>
  <details><summary>Совместимость и откат</summary>
+ <p>Перед обновлением с 0.9.0 закрой игру и сохрани копию мира. Перенеси старые папки <code>2-RedMile</code> и <code>4-RedMileIntro</code> за пределы Mods. Установи свежие пакеты, включая новую HD или UHD, если ты ими пользовался. Оставь один экземпляр каждого мода во всех каталогах. Включи генерацию случайного мира, если хочешь получить форты ещё до входа персонажа.</p>
  <p>Локальный архив Win-Linux содержит SCore 3.5.11.1859 и NPCCore 3.5.02. Эти зависимости добавляют в мир собственных персонажей и системы. Для чистой проверки убери из тестового набора другие модификации ИИ и спавна. Если обе зависимости этих версий уже установлены, возьми только <code>2-RedMile</code>.</p>
  <p>Чтобы вернуться к прежней игре, закрой её, убери добавленные папки и восстанови резервную копию сохранения. Загружать мир с заставами после удаления мода рискованно. Смена настроек генерации оставляет существующие блоки на месте.</p>
  </details>
@@ -53,19 +54,24 @@
  <div class="number">01.1 &nbsp; / &nbsp; Клиент</div><h2>Детализация и заставка</h2>
  <p class="lead">При любом разрешении монитора доступна любая из трёх версий. Выбери вариант по запасу видеопамяти и посмотри на шеврон Кассира вблизи.</p>
  <div class="table"><table><thead><tr><th>Вариант</th><th>Основные карты цвета</th><th>Оценка памяти</th><th>Папка в 2-RedMile</th></tr></thead><tbody>
- <tr><td>Стандарт</td><td>1024 × 1024</td><td>≈ 127 МиБ</td><td>Уже в комплекте</td></tr>
- <tr><td>HD · 2K</td><td>2048 × 2048</td><td>≈ 508 МиБ</td><td><code>HD</code></td></tr>
- <tr><td>UHD · 4K</td><td>4096 × 4096</td><td>≈ 1102 МиБ</td><td><code>UHD</code></td></tr></tbody></table></div>
+ <tr><td>Стандарт</td><td>1024 × 1024</td><td>≈ 144 МиБ</td><td>Уже в комплекте</td></tr>
+ <tr><td>HD · 2K</td><td>2048 × 2048</td><td>≈ 577 МиБ</td><td><code>HD</code></td></tr>
+ <tr><td>UHD · 4K</td><td>4096 × 4096</td><td>≈ 1324 МиБ</td><td><code>UHD</code></td></tr></tbody></table></div>
  <p>Распакуй один из архивов текстур в <code>Mods</code> и разреши объединить каталог <code>2-RedMile</code>. Например, получится <code>2-RedMile/UHD/Mile_C.png</code>. Оба пакета требуют основной мод. Вариант 4K можно ставить без HD. Для отката закрой игру и убери папку <code>UHD</code> или <code>HD</code>. Серверу дополнения для графики не нужны.</p>
- <p class="hint">Значения рассчитаны для 32 текстур с уменьшенными копиями по 4 байта на пиксель. Игровые ресурсы, буферы экрана и временная память не учтены. Максимальная текстура в 4K имеет сторону 4096 пикселей. Карты рельефа и свойств материала имеют сторону до 2048 пикселей. Файлы загружаются один раз на мир для всего отряда. При входе возможны краткие паузы.</p>
+ <p class="hint">Расчёт для 37 текстур с уменьшенными копиями по 4 байта на пиксель. Видеобуферы и ресурсы самой игры займут дополнительную память. 4K обозначает максимальную сторону основных карт. У ткани, нашивок, вывесок и карт свойств свой размер.</p>
  <details><summary>Как меняется детализация на расстоянии</summary><p>Камера учитывает высоту изображения, угол обзора и оптический прицел. На дальней модели остаётся общий силуэт и экипировка. Чтобы детали не мерцали на границе, расстояние обратного переключения немного отличается. Если ты экспортировал изменённый костюм из Blender, игра сверит меши по контрольным суммам и сохранит твою версию на всех дистанциях в пределах 120 м.</p>
- <p>В строке <code>[RedMile] wardrobe ready</code> ищи <code>UHD=32</code> или <code>HD=32</code>. При наличии обеих папок приоритет у UHD. Если файла нет, мод берёт следующую доступную версию. Возврат к стандартной графике не изменит навыки бандитов и сохранение.</p></details>
+ <p>В строке <code>[RedMile] wardrobe ready</code> ищи <code>UHD=37</code> или <code>HD=37</code>. При наличии обеих папок приоритет у UHD. Если файла нет, мод берёт следующую доступную версию. Возврат к стандартной графике не изменит навыки бандитов и сохранение.</p></details>
  <details><summary>30 секунд на частоте 88,7</summary><p>Можно посмотреть <code>RedMile-Intro.mp4</code> отдельно. Чтобы видеть ролик при первом открытии главного меню за запуск игры, распакуй <code>RedMile-Intro-Mod.zip</code> в клиентскую папку <code>Mods</code>. Там появится <code>4-RedMileIntro</code>.</p>
- <p>Для пропуска нажми пробел, Esc, Enter или кнопку мыши. Громкость зависит от настройки музыки меню. В ролике есть яркие вспышки и звуки стрельбы. Для отключения убери папку <code>4-RedMileIntro</code>. Если видео не открывается, модуль сам завершит попытку.</p></details>
+ <p>Голос и шум эфира следуют общей громкости игры. Музыку меню можно выключить. <kbd>M</kbd> включает и выключает звук только у ролика. Для пропуска нажми пробел, Esc, Enter или щёлкни мышью. В начале есть вспышки грозы. В папке интро рядом с <code>RedMile.webm</code> должен лежать <code>88.7.wav</code>. Без него плеер попробует звук из видео. Для полного отключения убери <code>4-RedMileIntro</code>.</p></details>
 </section>
 <section id="radio">
- <div class="number">02 &nbsp; / &nbsp; Эфир</div><h2>Как встретить банду</h2>
- <p class="lead">Первая встреча не требует удачи. Три листа бумаги, одна электрическая деталь и пять единиц лома дают одноразовый вызов. После драки ищи жетоны в сумках.</p>
+ <div class="number">02 &nbsp; / &nbsp; 88,7 МГц</div><h2>«Повтор»</h2>
+ <div class="callout"><figure><img alt="Рада у радиостанции, кадр пролога" src="@@rada@@"></figure><div>
+ <h3>Письмо в рюкзаке</h3><p>Прими задание и следуй за синей меткой до радиорубки. Если рюкзак забит, освободи ячейку. Игра повторит доставку автоматически.</p>
+ <p>Потерял письмо или отменил задание? Возьми копию через <code>giveself rmLetter</code> или запусти резервный маршрут командой <code>redmile rescue start</code>. Текущую цель покажет <code>redmile rescue</code>.</p></div></div>
+ <details><summary>Подсказка по спасению Рады</summary><p>Подойди к ней в пределах двух метров, присядь на пять секунд, оставайся на том же этаже и держи её в поле зрения. После зачистки гарнизона достаточно подойти. Если комната недоступна, проверь подсказку возле резервной точки. Дождись подтверждения и отойди от места освобождения минимум на 45 м. В рюкзак придёт одна касса с наградой.</p></details>
+ <h3 class="subhead">Другие встречи</h3>
+ <p class="lead">Чтобы вызвать пару бойцов, собери три листа бумаги, одну электрическую деталь и пять единиц лома. Прочти «Ложный вызов» на открытом месте. После боя ищи жетоны в сумках.</p>
  <div class="items">
  <article><img alt="" src="@@rmCall@@"><div><span class="badge">01 &nbsp; / &nbsp; 8 секунд</span><h3>Ложный вызов</h3><p>Бегунья с мачете и Дозорная с ПП. Прочитай записку пешком под открытым небом. Сначала найди укрытие, из которого есть второй выход.</p><p class="hint">3 бумаги · 1 электрическая деталь · 5 лома</p></div></article>
  <article><img alt="" src="@@rmTag@@"><div><span class="badge">02 &nbsp; / &nbsp; Трофей</span><h3>Жетон банды</h3><p>Один нужен для карты, четыре для вызова Кассира. Можно использовать жетон и самому стать целью банды на час. За прямое убийство бойца метка выдаётся автоматически, если нет перерыва между налётами.</p></div></article>
@@ -79,7 +85,7 @@
 </section>
 <section id="forts">
  <div class="number">03 &nbsp; / &nbsp; Гарнизоны</div><h2>У каждой базы свой вход</h2>
- <p class="lead">Ищи полосатую арку с вымпелами. Парадный вход просматривается с высоты. Узкий проход напротив позволяет зайти в тыл. Если банда занята зомби, это твой шанс.</p>
+ <p class="lead">На новых случайных картах форты занимают свободные участки ещё при генерации. На карте размером 4 км игра пытается разместить шесть постов, на 6 км — тринадцать. Их может оказаться меньше. Ищи полосатую арку с вымпелами. Парадный вход просматривается с высоты. Узкий проход напротив позволяет зайти в тыл. Если банда занята зомби, это твой шанс.</p>
  <div class="sites">
  <article><div class="blade a" role="img" aria-label="Шлагбаум"></div><button class="sitePhoto" data-site aria-label="Открыть крупнее, Шлагбаум"><img src="@@sitea@@" alt="Шлагбаум в Blender"><span>↗</span></button><h3>Шлагбаум</h3><p>На вышке часовая, слева будка сборщика, под навесом пункт досмотра. Обойди вышку с тыла. Ящик с патронами стоит внизу.</p><p class="badge">3–5 бойцов · 3 сундука</p></article>
  <article><div class="blade b" role="img" aria-label="Ретранслятор"></div><button class="sitePhoto" data-site aria-label="Открыть крупнее, Ретранслятор"><img src="@@siteb@@" alt="Ретранслятор в Blender"><span>↗</span></button><h3>Ретранслятор</h3><p>В радиорубке лежат инструменты, деньги и аптечки. Боезапас спрятан на крыше под антенной. К нему ведут ступени сбоку от входа.</p><p class="badge">4–6 бойцов · 4 сундука</p></article>
@@ -87,7 +93,7 @@
  </div>
  <p class="hint">Нажми на постройку, чтобы рассмотреть её. Превью в Blender используют ту же схему блоков, что и игра. Освещение и материалы в игре зависят от клиента.</p>
  <dialog id="siteView" aria-label="Вид заставы"><button id="hidePhoto" autofocus>Закрыть ×</button><img alt=""></dialog>
- <details open><summary>Появление и возвращение охраны</summary><p>С 4-го уровня банда ищет площадки по мере твоих перемещений. Перехват можно использовать и раньше. Открытое поле подходит лучше плотной застройки. Сервер проверяет свободное место вокруг тебя, рельеф, воду, здания, участки игроков, торговцев и спальные мешки. По умолчанию между постами не меньше 520 м. Получив координаты, читай E как восток, W как запад, N как север и S как юг.</p>
+ <details open><summary>Появление и возвращение охраны</summary><p>В готовых мирах без таких фортов, включая Navezgane, с 4-го уровня банда ищет площадки по мере твоих перемещений. Перехват можно использовать и раньше. Открытое поле подходит лучше плотной застройки. Сервер проверяет свободное место вокруг тебя, рельеф, воду, здания, участки игроков, торговцев и спальные мешки. По умолчанию между постами не меньше 520 м. Получив координаты, читай E как восток, W как запад, N как север и S как юг.</p>
  <p>Потери, здоровье и оружейная практика часовых сохраняются вместе с миром. После гибели всего гарнизона новая смена может прийти через 5 игровых суток. Для этого рядом нужен игрок вне внутреннего периметра в 35 м. Сломай центральный блок с вывеской над главным въездом, чтобы прекратить пополнение. Приват и спальник рядом тоже блокируют появление охраны.</p><p>При смене гарнизона разграбленные ящики не заполняются заново. На них действуют обычные правила возобновления добычи мира.</p></details>
  <details><summary>Что можно найти в сундуках</summary>
  <div class="table"><table><thead><tr><th>Ящик</th><th>Содержимое</th></tr></thead><tbody>
@@ -100,8 +106,18 @@
  <p class="hint">Указаны диапазоны из таблиц мода. Итог зависит от настроек добычи, других модов и доступного места в ящике.</p></details>
 </section>
 <section id="crew">
- <div class="number">04 &nbsp; / &nbsp; Состав</div><h2>Они запоминают, где ты был</h2>
- <figure><img class="preview" alt="Бегунья, Кассир и Стрелок в Blender" src="@@team@@"><figcaption>Бегунья, Кассир и Стрелок. Студийный рендер в Blender. В игре оружие и анимации даёт движок.</figcaption></figure>
+ <div class="number">04 &nbsp; / &nbsp; Фракции</div><h2>Выбери сторону</h2>
+ <figure><img class="preview" alt="Бойцы Красной мили и Отбойников в Blender" src="@@lineup@@"><figcaption>Цвет краски и нашивка выдают фракцию. В обеих доступны все восемь боевых ролей. Модели в Blender.</figcaption></figure>
+ <div class="items">
+ <article><img alt="" src="@@rmPledgeMile@@"><div><span class="badge">Красная миля</span><h3>Красная полоса</h3><p>Создай «Присягу • Красная миля». Нужны один жетон банды, две ткани и лист бумаги. Используй её, чтобы гарнизон впустил тебя. Твой напарник — Дозорная с ПП.</p></div></article>
+ <article><img alt="" src="@@rmPledgeBreakers@@"><div><span class="badge cold">Отбойники</span><h3>Голубая полоса</h3><p>Тот же рецепт, другая присяга. У поста тебя встретит Штурмовик с дробовиком. Огонь по своим заблокирован. Через три минуты можно использовать «Разрыв присяги». Для смены стороны выйди из банды и пережди ещё три минуты.</p></div></article>
+ <article><img alt="" src="@@rmFollow@@"><div><span class="badge">Связной</span><h3>За мной</h3><p>На занятой союзной базе, ближе 46 м к центру, отдай бумажный приказ. Для каждого приказа нужен лист бумаги. Напарник держит позицию по команде. Если он отстал в дороге, повтори «За мной» на своей базе. После «Вольно» или гибели подожди пять минут.</p></div></article>
+ <article><img alt="" src="@@rmHold@@"><div><span class="badge">Осада</span><h3>Восемь секунд</h3><p>Если чужой отряд уничтожит охрану и удержит двор восемь секунд, он займёт базу. Уцелевшие бойцы сменят гарнизон. Удержи двор до конца боя, чтобы сохранить точку.</p></div></article>
+ </div>
+ <div class="pair"><div><h3>Шум мотора</h3><p>С 6-го уровня ищи колонну на проезжем участке или пеший дозор. У открытого парашюта не расслабляйся. По умолчанию отряд с вероятностью 70% попытается добраться до доступного груза, чтобы взять его в кольцо. Ящик можно открыть раньше них.</p></div>
+ <div><h3>Когда небо краснеет</h3><p>Заранее доберись до своих и обороняй ворота вместе с ними. У ближайшей активной базы есть собственная волна по таблице Кровавой луны. Твоя орда остаётся. После падения гарнизона заражённые могут переключиться на тебя.</p></div></div>
+ <details><summary>Что происходит за пределами видимости</summary><p>Отряды, стрельба, транспорт и физические волны работают в загруженной области. Для ранее посещённых дальних застав на рассвете отдельно рассчитываются ранения и потери. Последний защитник выживает. Заочно блоки и сундуки не меняются. У осады есть общий лимит зомби мира, а у орд игроков приоритет.</p></details>
+ <h3 class="subhead">Тактика боя</h3>
  <div class="pair"><div><h3>Сломай им обзор</h3><p>Боец, заметивший тебя, передаёт последнюю видимую позицию напарникам в пределах 27 м. Пока один стреляет, другой пробует зайти сбоку. Если видят перезарядку, могут сократить дистанцию. Раненые ищут позицию за укрытием. Поменяй угол выхода, пока тебя не видно.</p></div>
  <div><h3>Пусти зомби первыми</h3><p>Зомби нападают на бандитов, и те стреляют в ответ. Дай мертвецам войти во двор, а сам зайди с другой стороны. Только помни, что попадания по зомби тоже прокачивают стрелков.</p></div></div>
  <details open><summary>Кто чем воюет</summary>
@@ -148,32 +164,93 @@
  <input id="spacing" type="range" min="240" max="2200" value="520" step="20">
  <label class="spread" for="days">Смена охраны <output id="daysOut" for="days"></output></label>
  <input id="days" type="range" min="1" max="60" value="5">
+<details open class="world"><summary>Мир и осады</summary>
+<label for="sites" class="spread">Застав при генерации карты <output id="sitesOut" for="sites"></output></label>
+<input id="sites" type="range" min="-1" max="36" value="-1">
+<label for="patrol"><input type="checkbox" id="patrol" checked>Бродячие отряды</label>
+<label for="interval" class="spread">Интервал между патрулями <output id="intervalOut" for="interval"></output></label>
+<input id="interval" type="range" min="3" max="90" value="12">
+<label for="minLevel" class="spread">Игрок допускается с уровня <output id="minLevelOut" for="minLevel"></output></label>
+<input id="minLevel" type="range" min="1" max="120" value="6">
+<label for="jeep"><input type="checkbox" id="jeep" checked>Автопатрули на 4×4</label>
+<label for="crates" class="spread">Шанс перехвата груза <output id="cratesOut" for="crates"></output></label>
+<input id="crates" type="range" min="0" max="100" value="70">
+<label for="raids"><input type="checkbox" id="raids" checked>Войны за базы</label>
+<label for="moon"><input type="checkbox" id="moon" checked>Осады в Кровавую луну</label>
+<label for="cap" class="spread">Лимит зомби на заставу <output id="capOut" for="cap"></output></label>
+<input id="cap" type="range" min="0" max="128" value="0">
+</details>
  <label for="onlyMile"><input type="checkbox" id="onlyMile">Отключить случайные группы бандитов NPCCore. Выжившие и бойцы «Красной мили» останутся.</label>
  </div><div>
  <h3>Что изменится</h3>
- <div aria-live="polite" class="readout"><p id="skillInfo"></p><p id="rateInfo"></p><p id="chanceInfo"></p><p id="fortInfo"></p></div>
+ <div aria-live="polite" class="readout"><p id="skillInfo"></p><p id="rateInfo"></p><p id="chanceInfo"></p><p id="fortInfo"></p><p id="roadInfo"></p><p id="siegeInfo"></p></div>
  <div class="actions"><button class="primary" id="download">Скачать правила ZIP</button><button class="ghost" id="reset">Сбросить</button></div>
  <p id="feedback" role="status"></p>
  <p>Закрой игру. Распакуй <code>3-RedMileRules.zip</code> в ту же папку <code>Mods</code>. При замене убери старую папку правил целиком. Для возврата к исходным настройкам достаточно убрать только <code>3-RedMileRules</code>.</p>
- <p class="hint">Профиль меняет боевые ползунки. Параметры баз и галочка NPCCore сохраняют выбранные значения. Кнопка «Сбросить» вернёт все поля к исходным. Браузер не меняет файлы игры самостоятельно.</p>
+ <p class="hint">Профиль меняет боевые ползунки. «Сбросить» вернёт все поля к исходным. Настройки генератора влияют только на новые случайные карты. Ноль в лимите на пост означает стандартный лимит игрока. Интервалы указаны в реальных минутах. Браузер не меняет файлы игры.</p>
  </div></div>
- <details><summary>Где появляются патрули</summary>
+ <details><summary>Частота одиночных встреч в биомах</summary>
  <p>При стандартной частоте дневная вероятность выбрать бойца в группе мода равна 5% в деловых и промышленных кварталах леса, 9% в горелом лесу, 12% в пустыне, 13% в снегах и 17% в пустоши. Ночью в городских кварталах трёх последних биомов она составляет 8%. Частоту самих попыток определяет игра.</p>
  </details>
 </section>
 <section id="admin">
  <div class="number">06 &nbsp; / &nbsp; Проверка</div><h2>Команды для тестового мира</h2>
- <p class="lead">Открой консоль клавишей F1. В одиночной игре команды доступны владельцу мира. На сервере могут понадобиться права администратора. Для обычной игры вводить их не нужно.</p>
- <div class="pair"><div><h3>Выдать предмет</h3>
+ <p class="lead">Открой F1 внутри мира. Для быстрого перехода введи <code>redmile posts</code>, затем <code>redmile tp</code>. Телепорт приведёт к подходу. Если список пуст, выйди из зоны торговца и защиты новичка, встань на ровной поляне и попробуй <code>redmile found 0</code>. Подожди 15 секунд.</p>
+ <p>По умолчанию команда <code>redmile</code> требует прав уровня 0 на хосте. Помощь и состояние мира доступны из серверной консоли. Действия с персонажем выполняет сам игрок. В обычной игре можно обойтись письмами и приказами.</p>
+ <label for="findCmd" class="path">Фильтр команд</label><input type="search" id="findCmd" placeholder="Например, машина, напарник или tp" autocomplete="off">
+ <div id="manual"><details open><summary>Карта и телепорт</summary>
+<div class="entry"><div class="code"><code>redmile posts</code><button data-copy>Копировать</button></div><p>Список постов, владельцы, состав и срок до смены. В каждой строке есть штатная команда tp.</p></div>
+<div class="entry"><div class="code"><code>redmile tp</code><button data-copy>Копировать</button></div><p>Ко входу ближайшего поста с живой охраной.</p></div>
+<div class="entry"><div class="code"><code>redmile tp 2</code><button data-copy>Копировать</button></div><p>К посту №2, в том числе после зачистки. Подставь номер из списка.</p></div>
+<div class="entry"><div class="code"><code>redmile tp home</code><button data-copy>Копировать</button></div><p>К ближайшему занятому посту своей стороны после присяги.</p></div>
+<div class="entry"><div class="code"><code>redmile tp enemy</code><button data-copy>Копировать</button></div><p>К ближайшему занятому посту противника. У одиночки обе стороны враждебны.</p></div>
+<div class="entry"><div class="code"><code>redmile tp rada</code><button data-copy>Копировать</button></div><p>К подходу к базе по активному сигналу Рады.</p></div>
+<div class="entry"><div class="code"><code>redmile found</code><button data-copy>Копировать</button></div><p>Администратор запускает проверку площадок вокруг себя для «Шлагбаума». То же, что found 0.</p></div>
+<div class="entry"><div class="code"><code>redmile found 1</code><button data-copy>Копировать</button></div><p>Искать площадку для «Ретранслятора».</p></div>
+<div class="entry"><div class="code"><code>redmile found 2</code><button data-copy>Копировать</button></div><p>Искать площадку для «Кассы №7». Проверка занимает до 15 секунд.</p></div>
+</details>
+<details><summary>Рада и эфир</summary>
+<div class="entry"><div class="code"><code>redmile letter</code><button data-copy>Копировать</button></div><p>Показать текст письма и способ снова получить задание. Предмет не расходуется.</p></div>
+<div class="entry"><div class="code"><code>redmile rescue</code><button data-copy>Копировать</button></div><p>Узнать текущую цель, координаты и расстояние. Если связи нет, покажет причину.</p></div>
+<div class="entry"><div class="code"><code>redmile rescue start</code><button data-copy>Копировать</button></div><p>Вернуть задание после потери письма или отмены в журнале. Нужна первая доставка.</p></div>
+</details>
+<details><summary>Фракция и напарник</summary>
+<div class="entry"><div class="code"><code>redmile faction</code><button data-copy>Копировать</button></div><p>Членство, состояние и приказ напарнику.</p></div>
+<div class="entry"><div class="code"><code>redmile join mile</code><button data-copy>Копировать</button></div><p>Присягнуть «Красной миле». Выйти из фракции можно через 180 секунд.</p></div>
+<div class="entry"><div class="code"><code>redmile join breakers</code><button data-copy>Копировать</button></div><p>Присягнуть «Отбойникам». Для перехода между фракциями сначала выйди из старой.</p></div>
+<div class="entry"><div class="code"><code>redmile leave</code><button data-copy>Копировать</button></div><p>Снять присягу, распустить напарника и переждать 180 секунд перед новой присягой.</p></div>
+<div class="entry"><div class="code"><code>redmile wing</code><button data-copy>Копировать</button></div><p>Статус напарника. Можно добавить status.</p></div>
+<div class="entry"><div class="code"><code>redmile wing follow</code><button data-copy>Копировать</button></div><p>Позвать одного напарника в пределах 46 м от действующего союзного поста или возобновить движение. Повторный приказ на базе вернёт отставшего бойца с его навыками и ранениями.</p></div>
+<div class="entry"><div class="code"><code>redmile wing hold</code><button data-copy>Копировать</button></div><p>Оставить напарника держать позицию.</p></div>
+<div class="entry"><div class="code"><code>redmile wing dismiss</code><button data-copy>Копировать</button></div><p>Распустить напарника. После увольнения или гибели набор закрыт на 300 секунд.</p></div>
+</details>
+<details><summary>Патрули, сброс и война</summary>
+<div class="entry"><div class="code"><code>redmile patrol</code><button data-copy>Копировать</button></div><p>Состав, маршруты и пройденный путь патрулей. Допускает status.</p></div>
+<div class="entry"><div class="code"><code>redmile patrol foot</code><button data-copy>Копировать</button></div><p>Попытаться отправить пеший дозор к текущей области.</p></div>
+<div class="entry"><div class="code"><code>redmile patrol truck</code><button data-copy>Копировать</button></div><p>Запросить экипаж 4×4. Нужен свободный проезжий участок и свободный слот машины.</p></div>
+<div class="entry"><div class="code"><code>redmile patrol stop</code><button data-copy>Копировать</button></div><p>Отозвать временные отряды мода во всём мире. Автоматические выходы продолжатся.</p></div>
+<div class="entry"><div class="code"><code>redmile drop</code><button data-copy>Копировать</button></div><p>Показать доступные грузы, выезды и захваты периметра. Допускает status.</p></div>
+<div class="entry"><div class="code"><code>redmile drop intercept</code><button data-copy>Копировать</button></div><p>Попытаться перехватить целый штатный груз в пределах 125 м. Не создаёт новый ящик.</p></div>
+<div class="entry"><div class="code"><code>redmile war</code><button data-copy>Копировать</button></div><p>Состояние налётов и количество захватов. Допускает status.</p></div>
+<div class="entry"><div class="code"><code>redmile war raid</code><button data-copy>Копировать</button></div><p>Предупредить о нападении на ближайший занятый пост в радиусе 97 м. До начала 12 секунд.</p></div>
+<div class="entry"><div class="code"><code>redmile moon</code><button data-copy>Копировать</button></div><p>Показать осады, отправленных зомби, потери баз и лимиты. Календарь игры сохраняется.</p></div>
+</details>
+<details><summary>Диагностика</summary>
+<div class="entry"><div class="code"><code>redmile help</code><button data-copy>Копировать</button></div><p>Краткий синтаксис всех команд мода.</p></div>
+<div class="entry"><div class="code"><code>redmile status</code><button data-copy>Копировать</button></div><p>Версия, уровень ИИ, встречи и число баз генератора. Можно ввести просто redmile.</p></div>
+<div class="entry"><div class="code"><code>redmile skills</code><button data-copy>Копировать</button></div><p>Здоровье, оружие, ступень игрового этапа, ранги и попадания у живых бойцов в загруженных областях.</p></div></details></div><p id="noCmd" role="status" hidden>Не нашлось команд. Попробуй «tp», «wing» или «груз».</p>
+ <h3 class="subhead">Штатные команды игры</h3>
+ <div class="pair"><div><h3>Предметы</h3>
+ <p class="hint">Запасное письмо</p><div class="code"><code>giveself rmLetter</code><button data-copy>Копировать</button></div>
  <p class="hint">Вызвать двоих после чтения записки</p><div class="code"><code>giveself rmCall</code><button data-copy>Копировать</button></div>
  <p class="hint">Получить приёмник</p><div class="code"><code>giveself rmIntel</code><button data-copy>Копировать</button></div>
  <p class="hint">Получить код Кассира</p><div class="code"><code>giveself rmBlack</code><button data-copy>Копировать</button></div></div>
- <div><h3>Проверить сервер</h3>
- <p class="hint">Версия, тактика и статистика мира</p><div class="code"><code>redmile status</code><button data-copy>Копировать</button></div>
- <p class="hint">Координаты, состав постов и срок до смены</p><div class="code"><code>redmile posts</code><button data-copy>Копировать</button></div>
- <p class="hint">Навыки живых бойцов поблизости и в загруженных областях</p><div class="code"><code>redmile skills</code><button data-copy>Копировать</button></div>
- </div></div>
- <details><summary>Что проверено</summary><p>Испытания проводились на изолированном выделенном Linux-сервере 3.5 b16 в мире Navezgane. Использовались серверные персонажи и имитация игрока. Клиент Windows, графический интерфейс, совместная игра с реальными клиентами и отрисовка на видеокарте внутри игры требуют отдельной проверки.</p>
+ <div><h3>Поиск и присяга</h3>
+ <p class="hint">Подать сигнал</p><div class="code"><code>buff rmScan</code><button data-copy>Копировать</button></div>
+ <p class="hint">Получить присягу «Красная миля»</p><div class="code"><code>giveself rmPledgeMile</code><button data-copy>Копировать</button></div>
+ <p class="hint">Получить присягу «Отбойники»</p><div class="code"><code>giveself rmPledgeBreakers</code><button data-copy>Копировать</button></div>
+ <p class="hint">Получить приказ «За мной»</p><div class="code"><code>giveself rmFollow</code><button data-copy>Копировать</button></div>
+ </div></div><details><summary>Что проверено</summary><p>Изолированный сервер Linux 3.5 b16, Navezgane и несколько новых случайных карт. В тестах задействованы серверные персонажи, игровой ИИ и имитация подключённого игрока. Графические проверки звука и формы в Unity выполнялись отдельно. Нативная Windows, совместная игра с живыми клиентами и игровой FPS на твоём железе остаются непроверенными.</p>
  <p>Если нет новых костюмов, проверь папку <code>2-RedMile/Gear</code> на клиенте. На расстоянии от 120 м и при отсутствии поддерживаемого шейдера видны базовые костюмы NPCCore. При ошибке ищи строки <code>[RedMile]</code> в логе игры.</p></details>
 </section>
 </main>
